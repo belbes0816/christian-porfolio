@@ -1,3553 +1,2144 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08111f">
-  <title>Christian Belbes | Customer Support & Digital Solutions</title>
-  <meta name="description" content="Portfolio of Christian Belbes, featuring customer support, business operations, digital invitation design, and website projects.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
-
-  <style>
-    :root {
-      --bg:#08111f;
-      --bg2:#0c192b;
-      --surface:#102239;
-      --surface2:#122842;
-      --line:rgba(148,190,225,.17);
-      --text:#edf7ff;
-      --muted:#a9bed1;
-      --blue:#4f91ff;
-      --cyan:#54dce8;
-      --max:1180px;
-    }
-
-    * { box-sizing:border-box; }
-
-    html {
-      scroll-behavior:smooth;
-      scroll-padding-top:88px;
-    }
-
-    body {
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:"DM Sans",sans-serif;
-      line-height:1.65;
-      overflow-x:hidden;
-    }
-
-    button { font-family:"DM Sans",sans-serif; }
-    a { color:inherit; text-decoration:none; }
-    button,a { -webkit-tap-highlight-color:transparent; }
-
-    :focus-visible {
-      outline:2px solid var(--cyan);
-      outline-offset:4px;
-    }
-
-    .container {
-      width:min(calc(100% - 48px),var(--max));
-      margin-inline:auto;
-    }
-
-    .site-header {
-      position:sticky;
-      top:0;
-      z-index:50;
-      background:rgba(8,17,31,.86);
-      border-bottom:1px solid var(--line);
-      backdrop-filter:blur(18px);
-    }
-
-    .header-inner {
-      min-height:76px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:24px;
-    }
-
-    .brand {
-      font-family:"Outfit",sans-serif;
-      font-weight:700;
-      font-size:1.18rem;
-      letter-spacing:-.035em;
-      white-space:nowrap;
-    }
-
-    .brand span { color:var(--cyan); }
-
-    .nav-links {
-      display:flex;
-      align-items:center;
-      gap:26px;
-    }
-
-    .nav-links a {
-      font-size:.84rem;
-      font-weight:700;
-      color:#c5d5e4;
-      transition:color .2s;
-    }
-
-    .nav-links a:hover { color:var(--cyan); }
-
-    .nav-contact {
-      border:1px solid rgba(84,220,232,.48);
-      padding:9px 16px;
-      border-radius:9px;
-      color:var(--cyan)!important;
-    }
-
-    .menu-toggle {
-      display:none;
-      border:1px solid var(--line);
-      background:var(--surface);
-      color:var(--text);
-      border-radius:10px;
-      padding:9px;
-      cursor:pointer;
-    }
-
-    .menu-toggle svg {
-      display:block;
-      width:21px;
-      height:21px;
-    }
-
-    .hero {
-      position:relative;
-      overflow:hidden;
-      background:
-        radial-gradient(circle at 72% 36%,rgba(45,116,211,.18),transparent 32%),
-        radial-gradient(circle at 8% 80%,rgba(31,181,209,.08),transparent 36%);
-      border-bottom:1px solid var(--line);
-    }
-
-    .hero:before {
-      content:"";
-      position:absolute;
-      inset:0;
-      opacity:.18;
-      background-image:
-        linear-gradient(rgba(85,165,220,.15) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(85,165,220,.15) 1px,transparent 1px);
-      background-size:68px 68px;
-      mask-image:linear-gradient(90deg,transparent 25%,black);
-    }
-
-    .hero-inner {
-      position:relative;
-      display:grid;
-      grid-template-columns:1.18fr .82fr;
-      align-items:center;
-      gap:70px;
-      min-height:670px;
-      padding-block:88px 100px;
-    }
-
-    .eyebrow {
-      display:inline-flex;
-      align-items:center;
-      gap:9px;
-      color:var(--cyan);
-      font-size:.76rem;
-      font-weight:800;
-      letter-spacing:.18em;
-      text-transform:uppercase;
-    }
-
-    .eyebrow:before {
-      content:"";
-      width:24px;
-      height:1px;
-      background:var(--cyan);
-    }
-
-    h1,h2,h3,p { margin-top:0; }
-
-    h1,h2,h3 {
-      font-family:"Outfit",sans-serif;
-      line-height:1.12;
-    }
-
-    h1 {
-      font-size:clamp(3.8rem,7vw,6.7rem);
-      letter-spacing:-.067em;
-      margin:20px 0 15px;
-    }
-
-    h1 span {
-      display:block;
-      background:linear-gradient(110deg,#f5fbff 10%,#77c8ff 65%,#54dce8);
-      background-clip:text;
-      color:transparent;
-    }
-
-    .hero-title {
-      color:#9fd6ee;
-      font-weight:700;
-      font-size:clamp(.94rem,1.5vw,1.12rem);
-      margin-bottom:24px;
-    }
-
-    .hero h2 {
-      font-size:clamp(1.4rem,2.4vw,2.18rem);
-      letter-spacing:-.035em;
-      max-width:690px;
-      margin-bottom:18px;
-    }
-
-    .hero-intro {
-      color:var(--muted);
-      max-width:630px;
-      font-size:1rem;
-      margin-bottom:30px;
-    }
-
-    .actions {
-      display:flex;
-      flex-wrap:wrap;
-      gap:11px;
-    }
-
-    .btn {
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      min-height:47px;
-      padding:11px 17px;
-      border-radius:9px;
-      font-size:.86rem;
-      font-weight:800;
-      cursor:pointer;
-      transition:transform .2s,background .2s,border-color .2s;
-      border:1px solid transparent;
-    }
-
-    .btn:hover { transform:translateY(-2px); }
-    .btn svg { width:17px;height:17px; }
-
-    .btn-primary {
-      background:linear-gradient(110deg,#4c8eff,#55cadd);
-      color:#061321;
-      box-shadow:0 12px 28px rgba(50,139,240,.22);
-    }
-
-    .btn-outline {
-      background:rgba(255,255,255,.035);
-      border-color:rgba(127,172,209,.35);
-      color:var(--text);
-    }
-
-    .btn-outline:hover {
-      border-color:var(--cyan);
-      background:rgba(84,220,232,.08);
-    }
-
-    /* PROFESSIONAL PROFILE PHOTO */
-
-    .portrait-wrap {
-      position:relative;
-      max-width:420px;
-      width:100%;
-      justify-self:end;
-    }
-
-    .portrait-wrap:before {
-      content:"";
-      position:absolute;
-      inset:-20px;
-      border:1px solid rgba(84,220,232,.18);
-      border-radius:26px;
-      transform:rotate(5deg);
-    }
-
-    .portrait {
-      position:relative;
-      aspect-ratio:2/3;
-      width:100%;
-      border:1px solid rgba(99,186,230,.45);
-      border-radius:22px;
-      overflow:hidden;
-      background:#c9c7c4;
-      box-shadow:0 30px 90px rgba(0,0,0,.35);
-    }
-
-    .portrait-photo {
-      display:block;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      object-position:center 22%;
-      transition:transform .5s ease;
-    }
-
-    .portrait-wrap:hover .portrait-photo {
-      transform:scale(1.025);
-    }
-
-    .portrait:after {
-      content:"";
-      position:absolute;
-      inset:0;
-      pointer-events:none;
-      background:linear-gradient(
-        180deg,
-        transparent 65%,
-        rgba(5,17,31,.78) 100%
-      );
-    }
-
-    .portrait-tag {
-      position:absolute;
-      z-index:2;
-      bottom:18px;
-      left:18px;
-      right:18px;
-      padding:12px 14px;
-      background:rgba(7,21,36,.72);
-      border:1px solid var(--line);
-      border-radius:10px;
-      font-size:.78rem;
-      color:#c5dfec;
-      backdrop-filter:blur(10px);
-      text-align:center;
-    }
-
-    .section {
-      padding:105px 0;
-      border-bottom:1px solid var(--line);
-    }
-
-    .section-alt {
-      background:linear-gradient(180deg,#0b192a,#0b1727);
-    }
-
-    .section-head {
-      max-width:720px;
-      margin-bottom:42px;
-    }
-
-    .section-head h2 {
-      font-size:clamp(2.25rem,4.3vw,3.5rem);
-      letter-spacing:-.05em;
-      margin:14px 0;
-    }
-
-    .section-head p {
-      color:var(--muted);
-      margin:0;
-    }
-
-    .section-head.center {
-      text-align:center;
-      margin-inline:auto;
-    }
-
-    .section-head.center .eyebrow:before { display:none; }
-
-    .about-grid {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:60px;
-      align-items:start;
-    }
-
-    .about-copy {
-      font-size:1.08rem;
-      color:#c2d3e1;
-    }
-
-    .about-copy p { margin-bottom:17px; }
-
-    .feature-grid {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:12px;
-    }
-
-    .glass {
-      background:linear-gradient(145deg,rgba(34,66,99,.48),rgba(13,31,51,.73));
-      border:1px solid var(--line);
-      border-radius:16px;
-      box-shadow:inset 0 1px rgba(255,255,255,.035);
-    }
-
-    .mini-feature {
-      padding:20px;
-      display:flex;
-      align-items:flex-start;
-      gap:12px;
-      font-size:.9rem;
-      font-weight:700;
-      line-height:1.4;
-    }
-
-    .mini-feature svg {
-      flex:none;
-      color:var(--cyan);
-      width:18px;
-      height:18px;
-    }
-
-    .timeline {
-      position:relative;
-      display:grid;
-      gap:17px;
-      padding-left:34px;
-    }
-
-    .timeline:before {
-      content:"";
-      position:absolute;
-      left:8px;
-      top:24px;
-      bottom:24px;
-      width:1px;
-      background:linear-gradient(var(--cyan),rgba(84,220,232,.1));
-    }
-
-    .job {
-      position:relative;
-      padding:25px 28px;
-    }
-
-    .job:before {
-      content:"";
-      position:absolute;
-      left:-32px;
-      top:36px;
-      width:11px;
-      height:11px;
-      border-radius:50%;
-      background:var(--cyan);
-      box-shadow:0 0 0 5px #0e2a3c,0 0 18px var(--cyan);
-    }
-
-    .job-row {
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-start;
-      gap:14px;
-    }
-
-    .job h3 {
-      font-size:1.25rem;
-      margin:0 0 5px;
-    }
-
-    .job .position {
-      color:#9ecff5;
-      font-weight:700;
-      margin:0;
-    }
-
-    .date {
-      white-space:nowrap;
-      font-size:.8rem;
-      font-weight:700;
-      color:var(--cyan);
-      background:rgba(84,220,232,.08);
-      padding:7px 11px;
-      border-radius:7px;
-    }
-
-    .job p:last-child {
-      font-size:.9rem;
-      color:var(--muted);
-      margin:14px 0 0;
-    }
-
-    .job-duties {
-      font-size:.9rem;
-      color:var(--muted);
-      margin:14px 0 0;
-      padding-left:20px;
-    }
-
-    .job-duties li+li { margin-top:6px; }
-    .job-duties li::marker { color:var(--cyan); }
-
-    .skills-grid {
-      display:grid;
-      grid-template-columns:repeat(5,1fr);
-      gap:13px;
-    }
-
-    .skill {
-      min-height:150px;
-      padding:21px;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      transition:transform .2s,border-color .2s;
-    }
-
-    .skill:hover,.showcase-card:hover {
-      transform:translateY(-3px);
-      border-color:rgba(84,220,232,.42);
-    }
-
-    .skill svg {
-      width:24px;
-      height:24px;
-      color:var(--cyan);
-    }
-
-    .skill h3 {
-      font-family:"DM Sans",sans-serif;
-      font-size:.9rem;
-      line-height:1.4;
-      margin:20px 0 0;
-    }
-
-    .profile-grid {
-      display:grid;
-      grid-template-columns:1.1fr .9fr;
-      gap:18px;
-    }
-
-    .profile-panel { padding:28px; }
-
-    .panel-title {
-      font-size:1.2rem;
-      margin-bottom:21px;
-    }
-
-    .facts {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:10px;
-    }
-
-    .fact {
-      padding:15px;
-      background:rgba(7,22,38,.43);
-      border:1px solid var(--line);
-      border-radius:10px;
-    }
-
-    .fact-label {
-      display:block;
-      font-size:.72rem;
-      text-transform:uppercase;
-      letter-spacing:.09em;
-      color:#87a9be;
-      font-weight:800;
-      margin-bottom:6px;
-    }
-
-    .fact-value {
-      font-weight:700;
-      font-size:.91rem;
-      line-height:1.4;
-    }
-
-    .opportunities {
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-    }
-
-    .opportunity {
-      padding:10px 13px;
-      border-radius:8px;
-      background:rgba(78,145,232,.1);
-      border:1px solid rgba(87,164,232,.21);
-      color:#cde8fa;
-      font-size:.85rem;
-      font-weight:700;
-    }
-
-    .showcase-grid {
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:16px;
-    }
-
-    .showcase-card {
-      overflow:hidden;
-      transition:transform .2s,border-color .2s;
-    }
-
-    .showcase-visual {
-      height:165px;
-      position:relative;
-      overflow:hidden;
-      display:grid;
-      place-items:center;
-      background:
-        radial-gradient(circle at 50% 55%,rgba(82,180,235,.22),transparent 55%),
-        linear-gradient(140deg,#153551,#0b2037);
-    }
-
-    .showcase-visual:before {
-      content:"";
-      position:absolute;
-      inset:16px;
-      border:1px solid rgba(100,195,232,.18);
-      border-radius:12px;
-    }
-
-    .showcase-visual svg {
-      width:58px;
-      height:58px;
-      color:#75cce8;
-      stroke-width:1.15;
-      filter:drop-shadow(0 0 18px rgba(84,220,232,.3));
-    }
-
-    .showcase-body { padding:22px; }
-
-    .showcase-body h3 {
-      font-size:1.15rem;
-      margin:0 0 9px;
-    }
-
-    .showcase-body p {
-      font-size:.86rem;
-      color:var(--muted);
-      margin:0;
-    }
-
-    .why-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:15px;
-    }
-
-    .why-card { padding:25px; }
-
-    .why-card svg {
-      color:var(--cyan);
-      width:24px;
-      height:24px;
-      margin-bottom:17px;
-    }
-
-    .why-card h3 {
-      font-size:1.09rem;
-      margin:0;
-    }
-
-    .contact {
-      background:
-        radial-gradient(circle at 75% 35%,rgba(51,133,205,.15),transparent 34%),
-        #081827;
-    }
-
-    .contact-grid {
-      display:grid;
-      grid-template-columns:.92fr 1.08fr;
-      gap:65px;
-      align-items:center;
-    }
-
-    .contact .section-head { margin-bottom:25px; }
-
-    .contact .section-head h2 {
-      font-size:clamp(2.8rem,5vw,4.4rem);
-    }
-
-    .contact-card { padding:30px; }
-
-    .contact-item {
-      display:flex;
-      gap:15px;
-      padding:16px 0;
-      border-bottom:1px solid var(--line);
-    }
-
-    .contact-item:last-child { border-bottom:0; }
-
-    .contact-item svg {
-      flex:none;
-      width:20px;
-      height:20px;
-      color:var(--cyan);
-      margin-top:3px;
-    }
-
-    .contact-item strong {
-      display:block;
-      font-size:.8rem;
-      margin-bottom:3px;
-    }
-
-    .contact-item span {
-      display:block;
-      color:var(--muted);
-      font-size:.94rem;
-    }
-
-    .contact-note {
-      font-size:.8rem;
-      color:#91afc1;
-      margin:15px 0 0;
-    }
-
-    footer {
-      padding:36px 0;
-      background:#060f1b;
-    }
-
-    .footer-inner {
-      display:flex;
-      justify-content:space-between;
-      gap:25px;
-      align-items:center;
-    }
-
-    .footer-name {
-      font-family:"Outfit",sans-serif;
-      font-size:1.25rem;
-      font-weight:700;
-      margin:0;
-    }
-
-    .footer-role {
-      color:#a6bbcb;
-      font-size:.83rem;
-      margin:4px 0 0;
-    }
-
-    .footer-quote {
-      font-size:.83rem;
-      color:#9db5c7;
-      max-width:350px;
-      text-align:right;
-      margin:0;
-    }
-
-    /* PROJECTS */
-
-    .project-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:18px;
-      align-items:stretch;
-    }
-
-    .project-card {
-      overflow:hidden;
-      transition:transform .2s,border-color .2s;
-    }
-
-    .project-card:hover {
-      transform:translateY(-4px);
-      border-color:rgba(84,220,232,.42);
-    }
-
-    .project-art {
-      height:220px;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      position:relative;
-      overflow:hidden;
-      text-align:center;
-    }
-
-    .project-art svg {
-      width:48px;
-      height:48px;
-      stroke-width:1.3;
-    }
-
-    .project-art strong {
-      font-family:"Outfit",sans-serif;
-      font-size:1.35rem;
-      letter-spacing:.08em;
-    }
-
-    .project-art>span {
-      font-size:.68rem;
-      letter-spacing:.18em;
-      font-weight:800;
-    }
-
-    .wedding-art {
-      background:
-        radial-gradient(circle at center,rgba(219,184,133,.18),transparent 58%),
-        linear-gradient(135deg,#451827,#210e18);
-      color:#f2d9b2;
-    }
-
-    .wedding-art:before {
-      content:"";
-      position:absolute;
-      inset:17px;
-      border:1px solid rgba(232,202,158,.5);
-    }
-
-    .wedding-monogram {
-      font-family:"Outfit",serif;
-      font-size:3.4rem!important;
-      letter-spacing:.04em!important;
-    }
-
-    .wedding-monogram i {
-      font-size:1.8rem;
-      font-weight:400;
-    }
-
-    .wedding-date { color:#f4d9aa; }
-    .wedding-caption { color:#f7e9d4; }
-
-    .pos-art {
-      background:
-        radial-gradient(circle at 50% 30%,rgba(84,220,232,.2),transparent 60%),
-        linear-gradient(135deg,#143c51,#0a1b2b);
-      color:#bdebf1;
-    }
-
-    .paint-art {
-      background:
-        radial-gradient(circle at 50% 30%,rgba(255,177,104,.18),transparent 60%),
-        linear-gradient(135deg,#47301e,#171b2a);
-      color:#f3d0a9;
-    }
-
-    .project-body { padding:23px; }
-
-    .project-type {
-      font-size:.66rem;
-      letter-spacing:.13em;
-      font-weight:800;
-      color:var(--cyan);
-    }
-
-    .project-body h3 {
-      font-size:1.25rem;
-      margin:10px 0;
-    }
-
-    .project-body p {
-      font-size:.88rem;
-      color:var(--muted);
-      margin:0 0 17px;
-    }
-
-    .project-tags {
-      display:flex;
-      flex-wrap:wrap;
-      gap:7px;
-    }
-
-    .project-tags span {
-      font-size:.7rem;
-      font-weight:700;
-      color:#cce5f4;
-      background:rgba(78,145,232,.1);
-      border:1px solid rgba(87,164,232,.2);
-      border-radius:6px;
-      padding:6px 8px;
-    }
-
-    .project-note {
-      font-size:.78rem;
-      color:#8faec1;
-      margin:17px 0 0;
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width:1050px) {
-      .nav-links { gap:15px; }
-      .nav-links a { font-size:.77rem; }
-      .hero-inner { gap:40px; }
-      .skills-grid { grid-template-columns:repeat(3,1fr); }
-      .showcase-grid { grid-template-columns:repeat(2,1fr); }
-    }
-
-    @media(max-width:900px) {
-      .project-grid { grid-template-columns:repeat(2,1fr); }
-    }
-
-    @media(max-width:760px) {
-      .container { width:min(calc(100% - 36px),var(--max)); }
-
-      .header-inner { min-height:68px; }
-
-      .menu-toggle { display:block; }
-
-      .nav-links {
-        display:none;
-        position:absolute;
-        top:68px;
-        left:0;
-        right:0;
-        background:#0c1b2d;
-        padding:18px;
-        flex-direction:column;
-        align-items:stretch;
-        gap:0;
-        border-bottom:1px solid var(--line);
-        box-shadow:0 20px 35px rgba(0,0,0,.25);
-      }
-
-      .nav-links.open { display:flex; }
-
-      .nav-links a {
-        font-size:.95rem;
-        padding:11px;
-      }
-
-      .nav-contact {
-        margin-top:8px;
-        text-align:center;
-      }
-
-      .hero-inner {
-        grid-template-columns:1fr;
-        padding-block:70px 78px;
-        gap:55px;
-      }
-
-      .portrait-wrap {
-        justify-self:center;
-        max-width:390px;
-      }
-
-      .section { padding:78px 0; }
-
-      .about-grid,.profile-grid,.contact-grid {
-        grid-template-columns:1fr;
-        gap:28px;
-      }
-
-      .why-grid { grid-template-columns:repeat(2,1fr); }
-    }
-
-    @media(max-width:600px) {
-      .project-grid { grid-template-columns:1fr; }
-      .project-art { height:190px; }
-    }
-
-    @media(max-width:520px) {
-      h1 { font-size:3.7rem; }
-      .hero h2 { font-size:1.47rem; }
-
-      .actions {
-        display:grid;
-        grid-template-columns:1fr 1fr;
-      }
-
-      .actions .btn:first-child { grid-column:1/-1; }
-
-      .btn {
-        padding:10px;
-        font-size:.77rem;
-      }
-
-      .section-head { margin-bottom:30px; }
-
-      .feature-grid,.facts,.skills-grid,.showcase-grid,.why-grid {
-        grid-template-columns:1fr 1fr;
-      }
-
-      .skill { min-height:132px; }
-
-      .job-row { display:block; }
-
-      .date {
-        display:inline-block;
-        margin-top:13px;
-      }
-
-      .job { padding:21px; }
-      .profile-panel { padding:20px; }
-      .facts { grid-template-columns:1fr; }
-      .showcase-visual { height:125px; }
-      .showcase-body { padding:17px; }
-      .showcase-body h3 { font-size:1rem; }
-      .showcase-body p { font-size:.8rem; }
-
-      .footer-inner { display:block; }
-
-      .footer-quote {
-        text-align:left;
-        margin-top:20px;
-      }
-    }
-
-    @media(max-width:370px) {
-      .feature-grid,.skills-grid,.showcase-grid,.why-grid {
-        grid-template-columns:1fr;
-      }
-
-      .actions { grid-template-columns:1fr; }
-      .actions .btn:first-child { grid-column:auto; }
-      h1 { font-size:3.15rem; }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      html { scroll-behavior:auto; }
-      *,*:before,*:after {
-        transition:none!important;
-        animation:none!important;
-      }
-    }
-
-    /* PRINT / SAVE AS PDF */
-
-    @media print {
-      body {
-        background:#fff;
-        color:#111;
-        font-size:10pt;
-      }
-
-      .site-header,.actions,.portrait-wrap,.menu-toggle,.contact .btn {
-        display:none!important;
-      }
-
-      .container { width:100%; }
-
-      .hero-inner {
-        display:block;
-        min-height:0;
-        padding:0;
-      }
-
-      .hero,.section,.contact,footer {
-        background:#fff!important;
-        border:0;
-        padding:15px 0;
-      }
-
-      .hero:before { display:none; }
-
-      .hero h1 {
-        font-size:32pt;
-        color:#111;
-      }
-
-      .hero h1 span {
-        color:#111;
-        background:none;
-      }
-
-      .hero h2,.section-head h2 { font-size:17pt; }
-
-      .hero-title,.eyebrow,.job .position,.date { color:#222; }
-
-      .hero-intro,.section-head p,.about-copy,.job p:last-child,.showcase-body p,.contact-item span,.footer-role,.footer-quote {
-        color:#333;
-      }
-
-      .glass,.fact,.opportunity {
-        background:#fff!important;
-        color:#111;
-        border:1px solid #ddd;
-        box-shadow:none;
-        break-inside:avoid;
-      }
-
-      .profile-grid,.about-grid,.contact-grid { gap:15px; }
-      .skills-grid { grid-template-columns:repeat(5,1fr); }
-
-      .skill {
-        min-height:85px;
-        padding:10px;
-      }
-
-      .skill h3 {
-        margin:5px 0;
-      }
-
-      .skill svg,.showcase-visual,.mini-feature svg,.why-card svg,.contact-item svg {
-        display:none;
-      }
-
-      .showcase-grid { grid-template-columns:repeat(4,1fr); }
-      .showcase-body { padding:10px; }
-      .why-card { padding:12px; }
-
-      .timeline:before,.job:before { display:none; }
-      .timeline { padding-left:0; }
-      .job { padding:10px; }
-      .contact-card { padding:10px; }
-
-      .section-head { margin-bottom:12px; }
-      .section-head h2 { margin:3px 0; }
-
-      .footer-inner { display:block; }
-      .footer-quote { text-align:left; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071018">
+
+<title>Christian Belbes | Personal Portfolio</title>
+
+<meta name="description" content="Christian Belbes — Customer Support Professional, Business Operations Specialist and Digital Solutions Creator.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+
+/* =========================================
+   CHRISTIAN BELBES — EDITORIAL PORTFOLIO
+========================================= */
+
+:root {
+  --bg:#080e14;
+  --bg2:#0c141d;
+  --surface:#111d28;
+  --white:#f4f5f6;
+  --muted:#929ba5;
+  --blue:#3985bd;
+  --cyan:#75c9ec;
+  --line:rgba(255,255,255,.12);
+  --max:1450px;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font:inherit;
+}
+
+img {
+  display:block;
+  max-width:100%;
+}
+
+::selection {
+  background:var(--cyan);
+  color:#071018;
+}
+
+.container {
+  width:min(calc(100% - 100px),var(--max));
+  margin:auto;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+header {
+  position:absolute;
+  width:100%;
+  top:0;
+  left:0;
+  z-index:100;
+}
+
+.nav {
+  min-height:90px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo {
+  font-family:'Manrope',sans-serif;
+  font-size:1.1rem;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.logo span {
+  color:var(--cyan);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:38px;
+}
+
+.nav-links a {
+  font-size:.78rem;
+  color:#bdc6ce;
+  transition:.3s;
+}
+
+.nav-links a:hover {
+  color:var(--cyan);
+}
+
+.menu-toggle {
+  display:none;
+  border:1px solid var(--line);
+  background:transparent;
+  color:white;
+  padding:10px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* =========================================
+   HERO — CINEMATIC EDITORIAL
+========================================= */
+
+.hero {
+  min-height:100svh;
+  min-height:750px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 77% 38%,
+      rgba(30,115,160,.28),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 92% 80%,
+      rgba(13,70,112,.17),
+      transparent 38%
+    ),
+    #080e14;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border-radius:50%;
+  right:5%;
+  top:10%;
+  background:rgba(30,124,181,.08);
+  filter:blur(100px);
+  pointer-events:none;
+}
+
+.hero-inner {
+  width:min(calc(100% - 100px),var(--max));
+  margin:auto;
+  padding-top:110px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:10px;
+  position:relative;
+}
+
+.hero-content {
+  position:relative;
+  z-index:3;
+}
+
+.hero-label {
+  color:var(--cyan);
+  font-size:.73rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:700;
+}
+
+.hero h1 {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(5rem,10.3vw,10.5rem);
+  font-weight:800;
+  line-height:.83;
+  letter-spacing:-.095em;
+  margin:35px 0 30px;
+}
+
+.hero h1 span {
+  display:block;
+  white-space:nowrap;
+}
+
+.hero-role {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(1.8rem,3.4vw,3.6rem);
+  line-height:1.13;
+  letter-spacing:-.065em;
+  font-weight:300;
+  color:#c6cbd0;
+  max-width:800px;
+}
+
+.hero-description {
+  max-width:570px;
+  color:var(--muted);
+  font-size:.93rem;
+  margin-top:25px;
+}
+
+.hero-bottom {
+  display:flex;
+  align-items:center;
+  gap:30px;
+  margin-top:38px;
+}
+
+.hero-link {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.78rem;
+  font-weight:700;
+  border-bottom:1px solid var(--cyan);
+  padding-bottom:9px;
+  transition:.3s;
+}
+
+.hero-link:hover {
+  color:var(--cyan);
+  gap:16px;
+}
+
+.hero-location {
+  font-size:.72rem;
+  color:#8996a2;
+  letter-spacing:.06em;
+}
+
+.hero-photo {
+  position:relative;
+  height:680px;
+  width:100%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:2;
+}
+
+.hero-photo::before {
+  content:"";
+  position:absolute;
+  width:100%;
+  height:75%;
+  top:10%;
+  right:-5%;
+  background:radial-gradient(
+    ellipse,
+    rgba(41,145,195,.24),
+    transparent 70%
+  );
+  filter:blur(45px);
+}
+
+.hero-photo img {
+  position:relative;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 20px 45px rgba(0,0,0,.3));
+}
+
+.hero-index {
+  position:absolute;
+  right:0;
+  bottom:35px;
+  font-size:.68rem;
+  color:#7d8c98;
+  letter-spacing:.18em;
+}
+
+/* =========================================
+   INTRO STRIP
+========================================= */
+
+.intro-strip {
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:25px 0;
+}
+
+.intro-strip-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.intro-strip span {
+  color:#a7b0b9;
+  font-size:.7rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+.section {
+  padding:125px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.section-label {
+  font-size:.7rem;
+  color:var(--cyan);
+  letter-spacing:.2em;
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+.section-title {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(3rem,6vw,6rem);
+  line-height:1;
+  letter-spacing:-.075em;
+  font-weight:700;
+  margin-top:22px;
+}
+
+.section-description {
+  color:var(--muted);
+  max-width:650px;
+  margin-top:22px;
+  font-size:.95rem;
+}
+
+.section-heading {
+  margin-bottom:75px;
+}
+
+.section-heading-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:30px;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+}
+
+.about-main {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(1.6rem,3vw,2.7rem);
+  line-height:1.3;
+  letter-spacing:-.045em;
+  font-weight:400;
+}
+
+.about-main span {
+  color:var(--cyan);
+}
+
+.about-details {
+  color:var(--muted);
+  font-size:.95rem;
+  padding-top:10px;
+}
+
+.about-details p {
+  margin-bottom:22px;
+}
+
+.about-signature {
+  margin-top:35px;
+  font-family:'Manrope',sans-serif;
+  font-size:1.1rem;
+  color:var(--white);
+  font-weight:700;
+}
+
+/* =========================================
+   EXPERIENCE TIMELINE
+========================================= */
+
+.experience-list {
+  border-top:1px solid var(--line);
+}
+
+.experience-item {
+  display:grid;
+  grid-template-columns:180px 1fr 220px;
+  gap:35px;
+  padding:38px 0;
+  border-bottom:1px solid var(--line);
+  align-items:start;
+  transition:.3s;
+}
+
+.experience-item:hover {
+  padding-left:12px;
+}
+
+.experience-date {
+  color:var(--cyan);
+  font-size:.77rem;
+  padding-top:6px;
+}
+
+.experience-company {
+  font-family:'Manrope',sans-serif;
+  font-size:1.65rem;
+  font-weight:700;
+  letter-spacing:-.045em;
+}
+
+.experience-position {
+  color:#a9b5c0;
+  font-size:.9rem;
+  margin-top:5px;
+}
+
+.experience-description {
+  color:var(--muted);
+  font-size:.82rem;
+  line-height:1.8;
+}
+
+/* =========================================
+   SKILLS
+========================================= */
+
+.skills-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+}
+
+.skills-intro {
+  font-family:'Manrope',sans-serif;
+  font-size:2rem;
+  line-height:1.35;
+  letter-spacing:-.05em;
+}
+
+.skills-intro span {
+  color:var(--cyan);
+}
+
+.skills-list {
+  border-top:1px solid var(--line);
+}
+
+.skill-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:19px 0;
+  border-bottom:1px solid var(--line);
+  font-size:.9rem;
+  color:#d2d8de;
+}
+
+.skill-item i {
+  color:var(--cyan);
+  width:19px;
+  height:19px;
+}
+
+/* =========================================
+   PROFESSIONAL PROFILE
+========================================= */
+
+.profile-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+}
+
+.profile-list {
+  border-top:1px solid var(--line);
+}
+
+.profile-row {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:17px 0;
+  border-bottom:1px solid var(--line);
+  font-size:.84rem;
+}
+
+.profile-row span:first-child {
+  color:var(--muted);
+}
+
+.profile-row span:last-child {
+  text-align:right;
+  color:var(--white);
+  font-weight:600;
+}
+
+.target-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
+}
+
+.target-list span {
+  border:1px solid var(--line);
+  padding:11px 15px;
+  font-size:.75rem;
+  color:#c5d1dc;
+}
+
+/* =========================================
+   EXPERIENCE SHOWCASE
+========================================= */
+
+.showcase-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.showcase-item {
+  padding:35px 25px;
+  border-right:1px solid var(--line);
+}
+
+.showcase-item:last-child {
+  border-right:0;
+}
+
+.showcase-number {
+  font-family:'Manrope',sans-serif;
+  font-size:3rem;
+  color:var(--cyan);
+  letter-spacing:-.08em;
+}
+
+.showcase-item h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:1.1rem;
+  margin-top:22px;
+  letter-spacing:-.04em;
+}
+
+.showcase-item p {
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:12px;
+}
+
+/* =========================================
+   PROJECTS
+========================================= */
+
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:55px 25px;
+}
+
+.project-card {
+  display:block;
+  overflow:hidden;
+  transition:transform .4s;
+}
+
+.project-card:hover {
+  transform:translateY(-8px);
+}
+
+.project-art {
+  min-height:350px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+
+.project-art::before {
+  content:"";
+  position:absolute;
+  inset:20px;
+  border:1px solid rgba(255,255,255,.18);
+}
+
+.project-art i {
+  width:55px;
+  height:55px;
+  stroke-width:1.1;
+}
+
+.project-art strong {
+  font-family:'Manrope',sans-serif;
+  font-size:2rem;
+  margin-top:20px;
+  letter-spacing:-.06em;
+}
+
+.project-art small {
+  font-size:.68rem;
+  letter-spacing:.2em;
+  margin-top:10px;
+}
+
+.wedding-art {
+  background:linear-gradient(135deg,#451d2c,#1c1019);
+  color:#e9d2b2;
+}
+
+.wedding-art strong {
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:3rem;
+}
+
+.pos-art {
+  background:radial-gradient(circle,#174c65,#0b1c2a);
+  color:#a9e4ef;
+}
+
+.paint-art {
+  background:radial-gradient(circle,#54402d,#161a24);
+  color:#f0d2a7;
+}
+
+.website-art {
+  background:radial-gradient(circle,#293d5d,#0c1521);
+  color:#c2ddf4;
+}
+
+.project-info {
+  padding:23px 0;
+}
+
+.project-category {
+  font-size:.68rem;
+  letter-spacing:.15em;
+  color:var(--cyan);
+  text-transform:uppercase;
+}
+
+.project-info h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:1.65rem;
+  letter-spacing:-.05em;
+  margin-top:12px;
+}
+
+.project-info p {
+  color:var(--muted);
+  font-size:.86rem;
+  margin-top:12px;
+  max-width:560px;
+}
+
+.project-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+}
+
+.project-tags span {
+  font-size:.68rem;
+  border:1px solid var(--line);
+  padding:6px 10px;
+  color:#b5c3cf;
+}
+
+.project-note {
+  font-size:.75rem;
+  color:var(--muted);
+  margin-top:35px;
+}
+
+/* =========================================
+   WHY WORK WITH ME
+========================================= */
+
+.why-list {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+}
+
+.why-item {
+  padding:30px 20px;
+  border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);
+  font-family:'Manrope',sans-serif;
+  font-size:1.1rem;
+}
+
+.why-item:nth-child(3n) {
+  border-right:0;
+}
+
+.why-item span {
+  display:block;
+  color:var(--cyan);
+  font-size:.7rem;
+  margin-bottom:15px;
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-section {
+  background:
+    radial-gradient(ellipse at 80% 40%,rgba(36,111,158,.16),transparent 45%),
+    #080e14;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+
+.contact-title {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(3.5rem,7vw,7rem);
+  letter-spacing:-.085em;
+  line-height:.95;
+}
+
+.contact-title span {
+  color:var(--cyan);
+}
+
+.contact-description {
+  color:var(--muted);
+  margin-top:25px;
+  max-width:480px;
+}
+
+.contact-list {
+  border-top:1px solid var(--line);
+}
+
+.contact-row {
+  display:flex;
+  gap:20px;
+  padding:23px 0;
+  border-bottom:1px solid var(--line);
+  align-items:flex-start;
+}
+
+.contact-row i {
+  color:var(--cyan);
+  width:20px;
+  height:20px;
+}
+
+.contact-row small {
+  display:block;
+  color:var(--muted);
+  font-size:.7rem;
+  margin-bottom:5px;
+}
+
+.contact-row a,
+.contact-row strong {
+  font-size:.88rem;
+  font-weight:500;
+  overflow-wrap:anywhere;
+}
+
+.contact-row a:hover {
+  color:var(--cyan);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  padding:35px 0;
+  border-top:1px solid var(--line);
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.footer-name {
+  font-family:'Manrope',sans-serif;
+  font-weight:800;
+  font-size:1.15rem;
+}
+
+.footer-copy {
+  color:var(--muted);
+  font-size:.72rem;
+}
+
+.back-top {
+  font-size:.75rem;
+  color:var(--cyan);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.hero-content {
+  animation:heroEnter 1s ease both;
+}
+
+.hero-photo {
+  animation:photoEnter 1.2s ease both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity:0;
+    transform:translateY(35px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes photoEnter {
+  from {
+    opacity:0;
+    transform:translateX(35px);
+  }
+  to {
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width:1050px) {
+
+  .container,
+  .hero-inner {
+    width:calc(100% - 60px);
+  }
+
+  .hero h1 {
+    font-size:clamp(4.5rem,9vw,7rem);
+  }
+
+  .hero-photo {
+    height:570px;
+  }
+
+  .experience-item {
+    grid-template-columns:140px 1fr;
+  }
+
+  .experience-description {
+    grid-column:2;
+  }
+
+  .showcase-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .showcase-item:nth-child(2) {
+    border-right:0;
+  }
+}
+
+@media(max-width:760px) {
+
+  .container,
+  .hero-inner {
+    width:calc(100% - 40px);
+  }
+
+  .nav {
+    min-height:75px;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    right:0;
+    background:#0b141e;
+    padding:20px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .nav-links a {
+    padding:13px 5px;
+  }
+
+  .hero {
+    min-height:auto;
+    padding-top:80px;
+  }
+
+  .hero-inner {
+    grid-template-columns:1fr;
+    padding-top:75px;
+    gap:30px;
+  }
+
+  .hero h1 {
+    font-size:clamp(4.5rem,15vw,7rem);
+  }
+
+  .hero-role {
+    font-size:2rem;
+  }
+
+  .hero-photo {
+    height:auto;
+    max-width:450px;
+    margin:auto;
+  }
+
+  .hero-photo img {
+    width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+
+  .hero-index {
+    display:none;
+  }
+
+  .hero-bottom {
+    flex-wrap:wrap;
+  }
+
+  .section {
+    padding:85px 0;
+  }
+
+  .section-heading {
+    margin-bottom:45px;
+  }
+
+  .about-grid,
+  .skills-layout,
+  .profile-grid,
+  .contact-grid {
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  .experience-item {
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .experience-description {
+    grid-column:auto;
+  }
+
+  .project-grid {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .why-list {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .why-item:nth-child(3n) {
+    border-right:1px solid var(--line);
+  }
+
+  .why-item:nth-child(2n) {
+    border-right:0;
+  }
+
+  .contact-title {
+    font-size:4.5rem;
+  }
+}
+
+@media(max-width:480px) {
+
+  .container,
+  .hero-inner {
+    width:calc(100% - 34px);
+  }
+
+  .hero h1 {
+    font-size:clamp(3.8rem,15vw,5rem);
+  }
+
+  .hero-role {
+    font-size:1.65rem;
+  }
+
+  .hero-bottom {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .intro-strip-inner {
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .section-title {
+    font-size:3.2rem;
+  }
+
+  .showcase-grid {
+    grid-template-columns:1fr;
+  }
+
+  .showcase-item {
+    border-right:0;
+  }
+
+  .why-list {
+    grid-template-columns:1fr;
+  }
+
+  .why-item,
+  .why-item:nth-child(3n) {
+    border-right:0;
+  }
+
+  .project-art {
+    min-height:260px;
+  }
+
+  .profile-row {
+    flex-direction:column;
+    gap:5px;
+  }
+
+  .profile-row span:last-child {
+    text-align:left;
+  }
+
+  .footer-inner {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  html {
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation:none!important;
+    transition:none!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* PRINT */
+
+@media print {
+
+  body {
+    background:white;
+    color:black;
+  }
+
+  header,
+  .hero-photo,
+  .hero-bottom,
+  .back-top {
+    display:none!important;
+  }
+
+  .hero {
+    min-height:auto;
+    padding:20px;
+    background:white;
+  }
+
+  .hero-inner {
+    display:block;
+    padding:0;
+  }
+
+  .section {
+    padding:30px 0;
+    border-color:#ddd;
+  }
+
+  .section-title,
+  .experience-company,
+  .project-info h3,
+  .contact-title {
+    color:#111;
+  }
+
+  .section-description,
+  .about-details,
+  .experience-description,
+  .project-info p {
+    color:#444;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
-<header class="site-header canva-header">
-  <div class="container header-inner">
-    <a class="brand canva-link" href="#home" aria-label="Christian Belbes, back to top">
-      Christian<span>.</span> Belbes
+<!-- NAVIGATION -->
+
+<header>
+  <div class="container nav">
+
+    <a href="#home" class="logo">
+      CB<span>.</span>
     </a>
 
-    <button id="menu-toggle" class="menu-toggle canva-button" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">
+    <button class="menu-toggle" id="menu-toggle"
+      aria-label="Open navigation"
+      aria-expanded="false">
       <i data-lucide="menu"></i>
     </button>
 
-    <nav id="primary-nav" class="nav-links canva-menu" aria-label="Main navigation">
-      <a class="canva-link" href="#about">About</a>
-      <a class="canva-link" href="#experience">Experience</a>
-      <a class="canva-link" href="#skills">Skills</a>
-      <a class="canva-link" href="#profile">Profile</a>
-      <a class="canva-link" href="#showcase">Showcase</a>
-      <a class="canva-link" href="#projects">Projects</a>
-      <a class="canva-link" href="#why">Why Work With Me</a>
-      <a class="nav-contact canva-link" href="#contact">Contact Me</a>
+    <nav class="nav-links" id="primary-nav">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
     </nav>
+
   </div>
 </header>
 
 <main>
 
-  <!-- HOME / HERO -->
-  <section id="home" class="hero canva-section" aria-labelledby="hero-name">
-    <div class="container hero-inner">
+<!-- =====================================
+     HERO
+===================================== -->
 
-      <div>
-        <span class="eyebrow canva-tag">Customer service &amp; operations</span>
+<section class="hero" id="home">
 
-        <h1 id="hero-name">
-          Christian
-          <span>Belbes</span>
-        </h1>
+  <div class="hero-inner">
 
-        <p class="hero-title canva-text">
-          Customer Support Professional | Business Operations | Digital Design &amp; Website Creation
+    <div class="hero-content">
+
+      <span class="hero-label">
+        Customer Experience · Business Operations
+      </span>
+
+      <h1>
+        <span>CHRISTIAN</span>
+        <span>BELBES.</span>
+      </h1>
+
+      <h2 class="hero-role">
+        Customer Support Professional
+        &amp; Digital Solutions Creator
+      </h2>
+
+      <p class="hero-description">
+        Combining customer service experience, business operations,
+        financial documentation, and creative digital projects
+        to deliver professional and practical solutions.
+      </p>
+
+      <div class="hero-bottom">
+
+        <a href="#projects" class="hero-link">
+          EXPLORE MY WORK
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+
+        <span class="hero-location">
+          BORONGAN CITY, PHILIPPINES
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="hero-photo">
+
+      <img
+        src="christian-belbes.png"
+        alt="Christian Belbes wearing a blue professional suit and holding a laptop"
+        fetchpriority="high"
+      >
+
+    </div>
+
+    <span class="hero-index">
+      PERSONAL PORTFOLIO · 2026
+    </span>
+
+  </div>
+
+</section>
+
+<!-- INTRO STRIP -->
+
+<div class="intro-strip">
+  <div class="container intro-strip-inner">
+    <span>Customer Experience</span>
+    <span>Business Operations</span>
+    <span>Administrative Support</span>
+    <span>Digital Projects</span>
+  </div>
+</div>
+
+<!-- =====================================
+     ABOUT
+===================================== -->
+
+<section class="section" id="about">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-label">01 / About me</span>
+      <h2 class="section-title">
+        A professional<br>
+        approach to work.
+      </h2>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="about-main reveal">
+        I believe great work starts with
+        <span>communication, consistency,</span>
+        and attention to detail.
+      </div>
+
+      <div class="about-details reveal">
+
+        <p>
+          My professional background brings together
+          customer service, business operations,
+          financial documentation, and administrative support.
         </p>
 
-        <h2>
-          Delivering Exceptional Customer Experiences Through Communication, Accuracy, and Professionalism.
-        </h2>
-
-        <p class="hero-intro canva-text">
-          I am a customer service and operations professional with experience in customer support, processing operations, bookkeeping, and fixed asset management. I also create digital invitation concepts and build practical website projects, combining communication, organization, and creative problem-solving.
+        <p>
+          Throughout my career, I have worked in customer-facing
+          and operations-focused environments where accuracy,
+          organization, and professional communication matter.
         </p>
 
-        <div class="actions">
-          <a class="btn btn-primary canva-button" href="#experience">
-            <i data-lucide="arrow-down-right"></i>
-            View My Experience
-          </a>
+        <p>
+          Beyond my professional experience, I also create
+          websites, digital invitations, and practical
+          business application concepts.
+        </p>
 
-          <button id="resume-button" class="btn btn-outline canva-button" type="button" aria-label="Print or save this portfolio as a PDF">
-            <i data-lucide="file-down"></i>
-            Print / Save Resume as PDF
-          </button>
+        <p class="about-signature">
+          Christian Belbes.
+        </p>
 
-          <a class="btn btn-outline canva-button" href="#contact">
-            <i data-lucide="send"></i>
-            Contact Me
-          </a>
-        </div>
-      </div>
-
-      <!-- PROFILE PICTURE -->
-      <div class="portrait-wrap">
-        <div id="profile-photo-placeholder" class="portrait">
-          <img
-            class="portrait-photo"
-            src="Professional-Christian.png"
-            alt="Christian Belbes wearing a blue professional suit and holding a laptop"
-          >
-
-          <div class="portrait-tag">
-            Borongan City, Philippines · Open to Remote Opportunities
-          </div>
-        </div>
       </div>
 
     </div>
-  </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section canva-section" aria-labelledby="about-title">
-    <div class="container about-grid">
+  </div>
 
-      <div>
-        <div class="section-head">
-          <span class="eyebrow canva-tag">01 / About me</span>
-          <h2 id="about-title">A professional approach to every interaction.</h2>
-        </div>
+</section>
 
-        <div class="about-copy canva-text">
-          <p>
-            My background brings together customer service, business operations, financial documentation, and administrative support.
-          </p>
+<!-- =====================================
+     EXPERIENCE
+===================================== -->
 
-          <p>
-            I value customer-focused communication, thoughtful problem-solving, and attention to detail. Whether supporting a customer or handling documentation, I focus on accuracy, adaptability, and quality service.
-          </p>
-        </div>
-      </div>
+<section class="section" id="experience">
 
-      <div class="feature-grid">
+  <div class="container">
 
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="messages-square"></i>
-          <span>Customer-focused communication</span>
-        </div>
-
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="scan-search"></i>
-          <span>Problem-solving and attention to detail</span>
-        </div>
-
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="file-check-2"></i>
-          <span>Accuracy in processing and documentation</span>
-        </div>
-
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="refresh-cw"></i>
-          <span>Adaptability in professional environments</span>
-        </div>
-
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="badge-check"></i>
-          <span>Commitment to quality service</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience" class="section section-alt canva-section" aria-labelledby="experience-title">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow canva-tag">02 / Career journey</span>
-        <h2 id="experience-title">Professional Experience</h2>
-        <p>Experience across customer support, processing, fixed asset management, and bookkeeping.</p>
-      </div>
-
-      <div class="timeline">
-
-        <article class="job glass canva-card">
-          <div class="job-row">
-            <div>
-              <h3>Tata Consultancy Services</h3>
-              <p class="position">Senior Processing Associate</p>
-            </div>
-            <span class="date canva-tag">August 2024 – February 2026</span>
-          </div>
-
-          <ul class="job-duties canva-list">
-            <li>Ensures process efficiency by taking inbound calls and sending emails to clients. Processes client payments and loans.</li>
-          </ul>
-        </article>
-
-        <article class="job glass canva-card">
-          <div class="job-row">
-            <div>
-              <h3>Telus International Philippines</h3>
-              <p class="position">Customer Service Representative</p>
-            </div>
-            <span class="date canva-tag">February 2022 – June 2024</span>
-          </div>
-
-          <ul class="job-duties canva-list">
-            <li>Provides prompt, courteous support to customers via phone, email, and interactions.</li>
-            <li>Assists with inquiries about account details, transactions, fees, and financial products.</li>
-          </ul>
-        </article>
-
-        <article class="job glass canva-card">
-          <div class="job-row">
-            <div>
-              <h3>Dagupan Doctors Villaflor Memorial Hospital</h3>
-              <p class="position">Property Management</p>
-            </div>
-            <span class="date canva-tag">November 2020 – January 2022</span>
-          </div>
-
-          <ul class="job-duties canva-list">
-            <li>Responsible for managing the company’s assets and financial records.</li>
-          </ul>
-        </article>
-
-        <article class="job glass canva-card">
-          <div class="job-row">
-            <div>
-              <h3>Guanzon Merchandising Corporation</h3>
-              <p class="position">Bookkeeper</p>
-            </div>
-            <span class="date canva-tag">May 2017 – February 2020</span>
-          </div>
-
-          <ul class="job-duties canva-list">
-            <li>Updates the company’s sales and financial reports.</li>
-          </ul>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" class="section canva-section" aria-labelledby="skills-title">
-    <div class="container">
-
-      <div class="section-head center">
-        <span class="eyebrow canva-tag">03 / Capabilities</span>
-        <h2 id="skills-title">Core Skills</h2>
-        <p>A versatile skill set spanning customer communication and business support.</p>
-      </div>
-
-      <div class="skills-grid">
-
-        <article class="skill glass canva-card">
-          <i data-lucide="headset"></i>
-          <h3>Voice and Phone Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="mail"></i>
-          <h3>Email Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="message-circle"></i>
-          <h3>Live Chat Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="receipt-text"></i>
-          <h3>Billing and Account Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="keyboard"></i>
-          <h3>Data Entry</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="users-round"></i>
-          <h3>Customer Communication</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="briefcase-business"></i>
-          <h3>Administrative Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="files"></i>
-          <h3>Documentation and Record Management</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="chart-no-axes-combined"></i>
-          <h3>Financial Reporting</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="crosshair"></i>
-          <h3>Attention to Detail</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="palette"></i>
-          <h3>Digital Invitation Design</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="monitor-smartphone"></i>
-          <h3>Website Creation</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="calendar-check"></i>
-          <h3>Online RSVP Setup</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="layout-template"></i>
-          <h3>Digital Layout &amp; Visual Design</h3>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROFILE -->
-  <section id="profile" class="section section-alt canva-section" aria-labelledby="profile-title">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow canva-tag">04 / At a glance</span>
-        <h2 id="profile-title">Professional Profile</h2>
-        <p>Availability, working preferences, and target opportunities.</p>
-      </div>
-
-      <div class="profile-grid">
-
-        <div class="profile-panel glass canva-panel">
-          <h3 class="panel-title">Work profile</h3>
-
-          <div class="facts">
-
-            <div class="fact">
-              <span class="fact-label">English Proficiency</span>
-              <span class="fact-value">Upper Intermediate (B2)</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Work Preference</span>
-              <span class="fact-value">Full-time</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Availability</span>
-              <span class="fact-value">Immediate</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Preferred Working Schedule</span>
-              <span class="fact-value">Any Working Schedule</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Weekly Availability</span>
-              <span class="fact-value">40 Hours</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Internet Connection</span>
-              <span class="fact-value">200 Mbps Wired Fiber Connection, Mobile Data, and UPS Backup Power</span>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="profile-panel glass canva-panel">
-          <h3 class="panel-title">Target Opportunities</h3>
-
-          <div class="opportunities">
-            <span class="opportunity canva-tag">International BPO</span>
-            <span class="opportunity canva-tag">Remote Customer Support</span>
-            <span class="opportunity canva-tag">Virtual Assistant</span>
-            <span class="opportunity canva-tag">Customer Service Representative</span>
-            <span class="opportunity canva-tag">Administrative Support</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SHOWCASE -->
-  <section id="showcase" class="section canva-section" aria-labelledby="showcase-title">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow canva-tag">05 / Areas of experience</span>
-        <h2 id="showcase-title">Work Experience Showcase</h2>
-        <p>An overview of the professional areas represented in my work history.</p>
-      </div>
-
-      <div class="showcase-grid">
-
-        <article class="showcase-card glass canva-card">
-          <div class="showcase-visual" aria-hidden="true">
-            <i data-lucide="headset"></i>
-          </div>
-          <div class="showcase-body">
-            <h3>Customer Service Experience</h3>
-            <p>Customer service and support experience.</p>
-          </div>
-        </article>
-
-        <article class="showcase-card glass canva-card">
-          <div class="showcase-visual" aria-hidden="true">
-            <i data-lucide="workflow"></i>
-          </div>
-          <div class="showcase-body">
-            <h3>Processing Operations</h3>
-            <p>Experience as a Senior Processing Associate.</p>
-          </div>
-        </article>
-
-        <article class="showcase-card glass canva-card">
-          <div class="showcase-visual" aria-hidden="true">
-            <i data-lucide="calculator"></i>
-          </div>
-          <div class="showcase-body">
-            <h3>Bookkeeping and Financial Reporting</h3>
-            <p>Bookkeeping experience and financial reporting skills.</p>
-          </div>
-        </article>
-
-        <article class="showcase-card glass canva-card">
-          <div class="showcase-visual" aria-hidden="true">
-            <i data-lucide="boxes"></i>
-          </div>
-          <div class="showcase-body">
-            <h3>Property and Asset Management</h3>
-            <p>Experience managing company assets and financial records.</p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="section canva-section" aria-labelledby="projects-title">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow canva-tag">06 / Selected projects</span>
-        <h2 id="projects-title">Digital Projects &amp; Creative Work</h2>
-        <p>Personal and practical projects that demonstrate website creation, digital design, and business-process thinking.</p>
-      </div>
-
-      <div class="project-grid">
-
-        <article class="project-card glass canva-card">
-          <div class="project-art wedding-art" aria-hidden="true">
-            <span class="wedding-monogram">K <i>&amp;</i> J</span>
-            <span class="wedding-date">MAY 30, 2027</span>
-            <span class="wedding-caption">A celebration of love</span>
-          </div>
-
-          <div class="project-body">
-            <span class="project-type">PERSONAL PROJECT · DIGITAL DESIGN</span>
-            <h3>Wedding Invitation &amp; RSVP Website</h3>
-            <p>A digital wedding invitation concept featuring an elegant burgundy and champagne-gold visual direction, event information, venue details, and an online RSVP experience.</p>
-            <div class="project-tags">
-              <span>Digital Invitation</span>
-              <span>Website Layout</span>
-              <span>RSVP Experience</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card glass canva-card">
-          <div class="project-art pos-art" aria-hidden="true">
-            <i data-lucide="store"></i>
-            <strong>RETAIL POS</strong>
-            <span>SALES · INVENTORY · REPORTS</span>
-          </div>
-
-          <div class="project-body">
-            <span class="project-type">PERSONAL PROJECT · WEB APPLICATION</span>
-            <h3>Retail / Grocery Point-of-Sale System</h3>
-            <p>A completed web-based POS project designed around retail checkout and everyday store operations.</p>
-            <div class="project-tags">
-              <span>Retail Operations</span>
-              <span>POS</span>
-              <span>Web Application</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card glass canva-card">
-          <div class="project-art paint-art" aria-hidden="true">
-            <i data-lucide="paint-roller"></i>
-            <strong>PAINT SHOP POS</strong>
-            <span>PRODUCTS · SALES · STOCK</span>
-          </div>
-
-          <div class="project-body">
-            <span class="project-type">CONCEPT PROJECT</span>
-            <h3>Paint Shop POS Concept</h3>
-            <p>A point-of-sale concept for organizing paint products, recording sales, and supporting stock management in a specialty shop.</p>
-            <div class="project-tags">
-              <span>Business Workflow</span>
-              <span>Inventory Concept</span>
-              <span>POS</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <p class="project-note">
-        These are personal or concept projects, not presented as paid client work.
+    <div class="section-heading reveal">
+      <span class="section-label">02 / Career journey</span>
+      <h2 class="section-title">
+        Professional<br>
+        Experience.
+      </h2>
+      <p class="section-description">
+        A career built through customer support,
+        processing operations, bookkeeping,
+        and property management.
       </p>
     </div>
-  </section>
 
-  <!-- WHY WORK WITH ME -->
-  <section id="why" class="section section-alt canva-section" aria-labelledby="why-title">
-    <div class="container">
+    <div class="experience-list">
 
-      <div class="section-head center">
-        <span class="eyebrow canva-tag">07 / Working together</span>
-        <h2 id="why-title">Why Work With Me?</h2>
-        <p>A service-minded approach grounded in professionalism and care.</p>
-      </div>
+      <article class="experience-item reveal">
 
-      <div class="why-grid">
+        <div class="experience-date">
+          AUG 2024 — FEB 2026
+        </div>
 
-        <article class="why-card glass canva-card">
-          <i data-lucide="messages-square"></i>
-          <h3>Professional communication</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="heart-handshake"></i>
-          <h3>Customer-focused mindset</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="clipboard-check"></i>
-          <h3>Reliable administrative support</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="list-checks"></i>
-          <h3>Accuracy and organization</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="refresh-cw"></i>
-          <h3>Adaptability and willingness to learn</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="shield-check"></i>
-          <h3>Professional work ethics</h3>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="section contact canva-section" aria-labelledby="contact-title">
-    <div class="container contact-grid">
-
-      <div>
-        <div class="section-head">
-          <span class="eyebrow canva-tag">08 / Get in touch</span>
-          <h2 id="contact-title">Let's Work Together!</h2>
-          <p>
-            Looking for dependable customer support, business assistance, or help with a digital project? I would love to discuss how I can contribute.
+        <div>
+          <h3 class="experience-company">
+            Tata Consultancy Services
+          </h3>
+          <p class="experience-position">
+            Senior Processing Associate
           </p>
         </div>
 
-        <a class="btn btn-primary canva-button" href="#contact-details">
-          <i data-lucide="arrow-up-right"></i>
-          Contact Me
-        </a>
+        <p class="experience-description">
+          Handles inbound client calls and email communication,
+          supports process efficiency, and processes
+          client payments and loans.
+        </p>
+
+      </article>
+
+      <article class="experience-item reveal">
+
+        <div class="experience-date">
+          FEB 2022 — JUN 2024
+        </div>
+
+        <div>
+          <h3 class="experience-company">
+            Telus International Philippines
+          </h3>
+          <p class="experience-position">
+            Customer Service Representative
+          </p>
+        </div>
+
+        <p class="experience-description">
+          Provided customer assistance through phone and
+          digital interactions, addressing account details,
+          transactions, fees, and financial product inquiries.
+        </p>
+
+      </article>
+
+      <article class="experience-item reveal">
+
+        <div class="experience-date">
+          NOV 2020 — JAN 2022
+        </div>
+
+        <div>
+          <h3 class="experience-company">
+            Dagupan Doctors Villaflor Memorial Hospital
+          </h3>
+          <p class="experience-position">
+            Property Management
+          </p>
+        </div>
+
+        <p class="experience-description">
+          Managed company assets and maintained
+          financial records.
+        </p>
+
+      </article>
+
+      <article class="experience-item reveal">
+
+        <div class="experience-date">
+          MAY 2017 — FEB 2020
+        </div>
+
+        <div>
+          <h3 class="experience-company">
+            Guanzon Merchandising Corporation
+          </h3>
+          <p class="experience-position">
+            Bookkeeper
+          </p>
+        </div>
+
+        <p class="experience-description">
+          Updated company sales records and
+          financial reports.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================
+     SKILLS
+===================================== -->
+
+<section class="section" id="skills">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-label">03 / Capabilities</span>
+      <h2 class="section-title">
+        Areas of<br>
+        Expertise.
+      </h2>
+    </div>
+
+    <div class="skills-layout">
+
+      <div class="skills-intro reveal">
+        Professional experience meets
+        <span>practical digital skills.</span>
       </div>
 
-      <div id="contact-details" class="contact-card glass canva-card" tabindex="-1" aria-label="Contact details">
+      <div class="skills-list reveal">
 
-        <div class="contact-item">
+        <div class="skill-item">
+          Voice and Phone Support
+          <i data-lucide="headset"></i>
+        </div>
+
+        <div class="skill-item">
+          Email Support
           <i data-lucide="mail"></i>
-          <div>
-            <strong>Email Address</strong>
-            <span>
-              <a href="mailto:belbeschristian0816@gmail.com">
-                belbeschristian0816@gmail.com
-              </a>
-            </span>
-          </div>
         </div>
 
-        <div class="contact-item">
-          <i data-lucide="phone"></i>
-          <div>
-            <strong>Phone Number</strong>
-            <span>+639 0657 1240</span>
-          </div>
+        <div class="skill-item">
+          Live Chat Support
+          <i data-lucide="message-circle"></i>
         </div>
 
-        <div class="contact-item">
-          <i data-lucide="linkedin"></i>
-          <div>
-            <strong>LinkedIn Profile</strong>
-            <span>
-              <a href="https://www.linkedin.com/in/christian-belbes-842a8a27a/" target="_blank" rel="noopener noreferrer">
-                View my LinkedIn profile
-              </a>
-            </span>
-          </div>
+        <div class="skill-item">
+          Billing and Account Support
+          <i data-lucide="receipt"></i>
         </div>
 
-        <div class="contact-item">
-          <i data-lucide="map-pin"></i>
-          <div>
-            <strong>Location</strong>
+        <div class="skill-item">
+          Data Entry
+          <i data-lucide="keyboard"></i>
+        </div>
+
+        <div class="skill-item">
+          Administrative Support
+          <i data-lucide="briefcase-business"></i>
+        </div>
+
+        <div class="skill-item">
+          Documentation and Record Management
+          <i data-lucide="files"></i>
+        </div>
+
+        <div class="skill-item">
+          Financial Reporting
+          <i data-lucide="chart-no-axes-combined"></i>
+        </div>
+
+        <div class="skill-item">
+          Digital Invitation Design
+          <i data-lucide="palette"></i>
+        </div>
+
+        <div class="skill-item">
+          Website Creation
+          <i data-lucide="monitor"></i>
+        </div>
+
+        <div class="skill-item">
+          Online RSVP Setup
+          <i data-lucide="calendar-check"></i>
+        </div>
+
+        <div class="skill-item">
+          Digital Layout and Visual Design
+          <i data-lucide="layout-template"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================
+     PROFESSIONAL PROFILE
+===================================== -->
+
+<section class="section" id="profile">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-label">04 / At a glance</span>
+      <h2 class="section-title">
+        Professional<br>
+        Profile.
+      </h2>
+    </div>
+
+    <div class="profile-grid">
+
+      <div class="reveal">
+
+        <div class="profile-list">
+
+          <div class="profile-row">
+            <span>English Proficiency</span>
+            <span>Upper Intermediate (B2)</span>
+          </div>
+
+          <div class="profile-row">
+            <span>Work Preference</span>
+            <span>Full-time</span>
+          </div>
+
+          <div class="profile-row">
+            <span>Availability</span>
+            <span>Immediate</span>
+          </div>
+
+          <div class="profile-row">
+            <span>Preferred Schedule</span>
+            <span>Any Working Schedule</span>
+          </div>
+
+          <div class="profile-row">
+            <span>Weekly Availability</span>
+            <span>40 Hours</span>
+          </div>
+
+          <div class="profile-row">
+            <span>Internet Connection</span>
+            <span>200 Mbps + Backup</span>
+          </div>
+
+          <div class="profile-row">
+            <span>Location</span>
             <span>Borongan City, Philippines</span>
           </div>
+
         </div>
 
-        <p class="contact-note">
-          Please use the contact details above for professional inquiries.
-        </p>
+      </div>
+
+      <div class="reveal">
+
+        <span class="section-label">
+          TARGET OPPORTUNITIES
+        </span>
+
+        <div class="target-list">
+
+          <span>International BPO</span>
+          <span>Remote Customer Support</span>
+          <span>Virtual Assistant</span>
+          <span>Customer Service Representative</span>
+          <span>Administrative Support</span>
+
+        </div>
 
       </div>
+
     </div>
-  </section>
 
-</main>
+  </div>
 
-<!-- FOOTER -->
-<footer class="canva-footer">
-  <div class="container footer-inner">
+</section>
 
-    <div>
-      <p class="footer-name">Christian Belbes</p>
-      <p class="footer-role">
-        Customer Support Professional | Business Operations | Digital Solutions
+<!-- =====================================
+     WORK SHOWCASE
+===================================== -->
+
+<section class="section" id="showcase">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-label">05 / Areas of experience</span>
+      <h2 class="section-title">
+        What I Bring<br>
+        to the Table.
+      </h2>
+    </div>
+
+    <div class="showcase-grid">
+
+      <article class="showcase-item reveal">
+        <span class="showcase-number">01</span>
+        <h3>Customer Service</h3>
+        <p>
+          Customer support and professional
+          client communication.
+        </p>
+      </article>
+
+      <article class="showcase-item reveal">
+        <span class="showcase-number">02</span>
+        <h3>Processing Operations</h3>
+        <p>
+          Payment processing and operational
+          support experience.
+        </p>
+      </article>
+
+      <article class="showcase-item reveal">
+        <span class="showcase-number">03</span>
+        <h3>Bookkeeping</h3>
+        <p>
+          Financial documentation,
+          sales records, and reporting.
+        </p>
+      </article>
+
+      <article class="showcase-item reveal">
+        <span class="showcase-number">04</span>
+        <h3>Asset Management</h3>
+        <p>
+          Company asset management
+          and financial record keeping.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================
+     SELECTED PROJECTS
+===================================== -->
+
+<section class="section" id="projects">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-label">06 / Selected work</span>
+      <h2 class="section-title">
+        Digital Projects<br>
+        &amp; Creative Work.
+      </h2>
+      <p class="section-description">
+        Personal projects and practical concepts
+        demonstrating digital design, website creation,
+        and business-process thinking.
       </p>
     </div>
 
-    <p class="footer-quote">
-      “Committed to providing professional service and creating positive customer experiences.”
+    <div class="project-grid">
+
+      <!-- WEDDING PROJECT -->
+
+      <article class="project-card reveal">
+
+        <div class="project-art wedding-art">
+
+          <i data-lucide="heart"></i>
+
+          <strong>K &amp; J</strong>
+
+          <small>MAY 30, 2027</small>
+
+        </div>
+
+        <div class="project-info">
+
+          <span class="project-category">
+            PERSONAL PROJECT · DIGITAL DESIGN
+          </span>
+
+          <h3>Wedding Invitation &amp; RSVP Website</h3>
+
+          <p>
+            An elegant digital wedding invitation concept
+            with burgundy and champagne-gold styling,
+            event details, and an online RSVP experience.
+          </p>
+
+          <div class="project-tags">
+            <span>Digital Invitation</span>
+            <span>Website Layout</span>
+            <span>RSVP</span>
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- RETAIL POS -->
+
+      <article class="project-card reveal">
+
+        <div class="project-art pos-art">
+
+          <i data-lucide="store"></i>
+
+          <strong>RETAIL POS</strong>
+
+          <small>SALES · INVENTORY · REPORTS</small>
+
+        </div>
+
+        <div class="project-info">
+
+          <span class="project-category">
+            PERSONAL PROJECT · WEB APPLICATION
+          </span>
+
+          <h3>Retail / Grocery POS System</h3>
+
+          <p>
+            A completed web-based point-of-sale
+            project designed for retail checkout
+            and everyday store operations.
+          </p>
+
+          <div class="project-tags">
+            <span>Retail Operations</span>
+            <span>POS</span>
+            <span>Web Application</span>
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- PAINT SHOP POS -->
+
+      <article class="project-card reveal">
+
+        <div class="project-art paint-art">
+
+          <i data-lucide="paint-roller"></i>
+
+          <strong>PAINT SHOP POS</strong>
+
+          <small>PRODUCTS · SALES · STOCK</small>
+
+        </div>
+
+        <div class="project-info">
+
+          <span class="project-category">
+            CONCEPT PROJECT
+          </span>
+
+          <h3>Paint Shop POS Concept</h3>
+
+          <p>
+            A point-of-sale concept for organizing
+            paint products, recording sales,
+            and supporting stock management.
+          </p>
+
+          <div class="project-tags">
+            <span>Business Workflow</span>
+            <span>Inventory Concept</span>
+            <span>POS</span>
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <p class="project-note">
+      Personal and concept projects are identified
+      separately and are not presented as paid client work.
     </p>
 
   </div>
-</footer>
-
-<!-- JAVASCRIPT -->
-<script>
-  lucide.createIcons();
-
-  const menuButton = document.getElementById('menu-toggle');
-  const nav = document.getElementById('primary-nav');
-
-  menuButton.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-
-    menuButton.setAttribute('aria-expanded', String(open));
-
-    menuButton.setAttribute(
-      'aria-label',
-      open ? 'Close navigation' : 'Open navigation'
-    );
-
-    menuButton.innerHTML = open
-      ? '<i data-lucide="x"></i>'
-      : '<i data-lucide="menu"></i>';
-
-    lucide.createIcons();
-  });
-
-  nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Open navigation');
-
-      menuButton.innerHTML = '<i data-lucide="menu"></i>';
-
-      lucide.createIcons();
-    });
-  });
-
-  // PRINT / SAVE RESUME AS PDF
-  document.getElementById('resume-button').addEventListener('click', () => {
-    window.print();
-  });
-
-  // CONTACT BUTTON
-  document.querySelector('a[href="#contact-details"]').addEventListener('click', () => {
-    setTimeout(() => {
-      document.getElementById('contact-details').focus({
-        preventScroll:true
-      });
-    }, 350);
-  });
-</script>
-
-</body>
-</html>
-
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08111f">
-  <title>Christian Belbes | Customer Support & Digital Solutions</title>
-  <meta name="description" content="Portfolio of Christian Belbes, featuring customer support, business operations, digital invitation design, and website projects.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
-
-  <style>
-    :root {
-      --bg:#08111f;
-      --bg2:#0c192b;
-      --surface:#102239;
-      --surface2:#122842;
-      --line:rgba(148,190,225,.17);
-      --text:#edf7ff;
-      --muted:#a9bed1;
-      --blue:#4f91ff;
-      --cyan:#54dce8;
-      --max:1180px;
-    }
-
-    * { box-sizing:border-box; }
-
-    html {
-      scroll-behavior:smooth;
-      scroll-padding-top:88px;
-    }
-
-    body {
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:"DM Sans",sans-serif;
-      line-height:1.65;
-      overflow-x:hidden;
-    }
-
-    button { font-family:"DM Sans",sans-serif; }
-    a { color:inherit; text-decoration:none; }
-    button,a { -webkit-tap-highlight-color:transparent; }
-
-    :focus-visible {
-      outline:2px solid var(--cyan);
-      outline-offset:4px;
-    }
-
-    .container {
-      width:min(calc(100% - 48px),var(--max));
-      margin-inline:auto;
-    }
-
-    .site-header {
-      position:sticky;
-      top:0;
-      z-index:50;
-      background:rgba(8,17,31,.86);
-      border-bottom:1px solid var(--line);
-      backdrop-filter:blur(18px);
-    }
-
-    .header-inner {
-      min-height:76px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:24px;
-    }
-
-    .brand {
-      font-family:"Outfit",sans-serif;
-      font-weight:700;
-      font-size:1.18rem;
-      letter-spacing:-.035em;
-      white-space:nowrap;
-    }
-
-    .brand span { color:var(--cyan); }
-
-    .nav-links {
-      display:flex;
-      align-items:center;
-      gap:26px;
-    }
-
-    .nav-links a {
-      font-size:.84rem;
-      font-weight:700;
-      color:#c5d5e4;
-      transition:color .2s;
-    }
-
-    .nav-links a:hover { color:var(--cyan); }
-
-    .nav-contact {
-      border:1px solid rgba(84,220,232,.48);
-      padding:9px 16px;
-      border-radius:9px;
-      color:var(--cyan)!important;
-    }
-
-    .menu-toggle {
-      display:none;
-      border:1px solid var(--line);
-      background:var(--surface);
-      color:var(--text);
-      border-radius:10px;
-      padding:9px;
-      cursor:pointer;
-    }
-
-    .menu-toggle svg {
-      display:block;
-      width:21px;
-      height:21px;
-    }
-
-    .hero {
-      position:relative;
-      overflow:hidden;
-      background:
-        radial-gradient(circle at 72% 36%,rgba(45,116,211,.18),transparent 32%),
-        radial-gradient(circle at 8% 80%,rgba(31,181,209,.08),transparent 36%);
-      border-bottom:1px solid var(--line);
-    }
-
-    .hero:before {
-      content:"";
-      position:absolute;
-      inset:0;
-      opacity:.18;
-      background-image:
-        linear-gradient(rgba(85,165,220,.15) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(85,165,220,.15) 1px,transparent 1px);
-      background-size:68px 68px;
-      mask-image:linear-gradient(90deg,transparent 25%,black);
-    }
-
-    .hero-inner {
-      position:relative;
-      display:grid;
-      grid-template-columns:1.18fr .82fr;
-      align-items:center;
-      gap:70px;
-      min-height:670px;
-      padding-block:88px 100px;
-    }
-
-    .eyebrow {
-      display:inline-flex;
-      align-items:center;
-      gap:9px;
-      color:var(--cyan);
-      font-size:.76rem;
-      font-weight:800;
-      letter-spacing:.18em;
-      text-transform:uppercase;
-    }
-
-    .eyebrow:before {
-      content:"";
-      width:24px;
-      height:1px;
-      background:var(--cyan);
-    }
-
-    h1,h2,h3,p { margin-top:0; }
-
-    h1,h2,h3 {
-      font-family:"Outfit",sans-serif;
-      line-height:1.12;
-    }
-
-    h1 {
-      font-size:clamp(3.8rem,7vw,6.7rem);
-      letter-spacing:-.067em;
-      margin:20px 0 15px;
-    }
-
-    h1 span {
-      display:block;
-      background:linear-gradient(110deg,#f5fbff 10%,#77c8ff 65%,#54dce8);
-      background-clip:text;
-      color:transparent;
-    }
-
-    .hero-title {
-      color:#9fd6ee;
-      font-weight:700;
-      font-size:clamp(.94rem,1.5vw,1.12rem);
-      margin-bottom:24px;
-    }
-
-    .hero h2 {
-      font-size:clamp(1.4rem,2.4vw,2.18rem);
-      letter-spacing:-.035em;
-      max-width:690px;
-      margin-bottom:18px;
-    }
-
-    .hero-intro {
-      color:var(--muted);
-      max-width:630px;
-      font-size:1rem;
-      margin-bottom:30px;
-    }
-
-    .actions {
-      display:flex;
-      flex-wrap:wrap;
-      gap:11px;
-    }
-
-    .btn {
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      min-height:47px;
-      padding:11px 17px;
-      border-radius:9px;
-      font-size:.86rem;
-      font-weight:800;
-      cursor:pointer;
-      transition:transform .2s,background .2s,border-color .2s;
-      border:1px solid transparent;
-    }
-
-    .btn:hover { transform:translateY(-2px); }
-    .btn svg { width:17px;height:17px; }
-
-    .btn-primary {
-      background:linear-gradient(110deg,#4c8eff,#55cadd);
-      color:#061321;
-      box-shadow:0 12px 28px rgba(50,139,240,.22);
-    }
-
-    .btn-outline {
-      background:rgba(255,255,255,.035);
-      border-color:rgba(127,172,209,.35);
-      color:var(--text);
-    }
-
-    .btn-outline:hover {
-      border-color:var(--cyan);
-      background:rgba(84,220,232,.08);
-    }
-
-    /* PROFESSIONAL PROFILE PHOTO */
-
-    .portrait-wrap {
-      position:relative;
-      max-width:420px;
-      width:100%;
-      justify-self:end;
-    }
-
-    .portrait-wrap:before {
-      content:"";
-      position:absolute;
-      inset:-20px;
-      border:1px solid rgba(84,220,232,.18);
-      border-radius:26px;
-      transform:rotate(5deg);
-    }
-
-    .portrait {
-      position:relative;
-      aspect-ratio:2/3;
-      width:100%;
-      border:1px solid rgba(99,186,230,.45);
-      border-radius:22px;
-      overflow:hidden;
-      background:#c9c7c4;
-      box-shadow:0 30px 90px rgba(0,0,0,.35);
-    }
-
-    .portrait-photo {
-      display:block;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      object-position:center 22%;
-      transition:transform .5s ease;
-    }
-
-    .portrait-wrap:hover .portrait-photo {
-      transform:scale(1.025);
-    }
-
-    .portrait:after {
-      content:"";
-      position:absolute;
-      inset:0;
-      pointer-events:none;
-      background:linear-gradient(
-        180deg,
-        transparent 65%,
-        rgba(5,17,31,.78) 100%
-      );
-    }
-
-    .portrait-tag {
-      position:absolute;
-      z-index:2;
-      bottom:18px;
-      left:18px;
-      right:18px;
-      padding:12px 14px;
-      background:rgba(7,21,36,.72);
-      border:1px solid var(--line);
-      border-radius:10px;
-      font-size:.78rem;
-      color:#c5dfec;
-      backdrop-filter:blur(10px);
-      text-align:center;
-    }
-
-    .section {
-      padding:105px 0;
-      border-bottom:1px solid var(--line);
-    }
-
-    .section-alt {
-      background:linear-gradient(180deg,#0b192a,#0b1727);
-    }
-
-    .section-head {
-      max-width:720px;
-      margin-bottom:42px;
-    }
-
-    .section-head h2 {
-      font-size:clamp(2.25rem,4.3vw,3.5rem);
-      letter-spacing:-.05em;
-      margin:14px 0;
-    }
-
-    .section-head p {
-      color:var(--muted);
-      margin:0;
-    }
-
-    .section-head.center {
-      text-align:center;
-      margin-inline:auto;
-    }
-
-    .section-head.center .eyebrow:before { display:none; }
-
-    .about-grid {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:60px;
-      align-items:start;
-    }
-
-    .about-copy {
-      font-size:1.08rem;
-      color:#c2d3e1;
-    }
-
-    .about-copy p { margin-bottom:17px; }
-
-    .feature-grid {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:12px;
-    }
-
-    .glass {
-      background:linear-gradient(145deg,rgba(34,66,99,.48),rgba(13,31,51,.73));
-      border:1px solid var(--line);
-      border-radius:16px;
-      box-shadow:inset 0 1px rgba(255,255,255,.035);
-    }
-
-    .mini-feature {
-      padding:20px;
-      display:flex;
-      align-items:flex-start;
-      gap:12px;
-      font-size:.9rem;
-      font-weight:700;
-      line-height:1.4;
-    }
-
-    .mini-feature svg {
-      flex:none;
-      color:var(--cyan);
-      width:18px;
-      height:18px;
-    }
-
-    .timeline {
-      position:relative;
-      display:grid;
-      gap:17px;
-      padding-left:34px;
-    }
-
-    .timeline:before {
-      content:"";
-      position:absolute;
-      left:8px;
-      top:24px;
-      bottom:24px;
-      width:1px;
-      background:linear-gradient(var(--cyan),rgba(84,220,232,.1));
-    }
-
-    .job {
-      position:relative;
-      padding:25px 28px;
-    }
-
-    .job:before {
-      content:"";
-      position:absolute;
-      left:-32px;
-      top:36px;
-      width:11px;
-      height:11px;
-      border-radius:50%;
-      background:var(--cyan);
-      box-shadow:0 0 0 5px #0e2a3c,0 0 18px var(--cyan);
-    }
-
-    .job-row {
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-start;
-      gap:14px;
-    }
-
-    .job h3 {
-      font-size:1.25rem;
-      margin:0 0 5px;
-    }
-
-    .job .position {
-      color:#9ecff5;
-      font-weight:700;
-      margin:0;
-    }
-
-    .date {
-      white-space:nowrap;
-      font-size:.8rem;
-      font-weight:700;
-      color:var(--cyan);
-      background:rgba(84,220,232,.08);
-      padding:7px 11px;
-      border-radius:7px;
-    }
-
-    .job p:last-child {
-      font-size:.9rem;
-      color:var(--muted);
-      margin:14px 0 0;
-    }
-
-    .job-duties {
-      font-size:.9rem;
-      color:var(--muted);
-      margin:14px 0 0;
-      padding-left:20px;
-    }
-
-    .job-duties li+li { margin-top:6px; }
-    .job-duties li::marker { color:var(--cyan); }
-
-    .skills-grid {
-      display:grid;
-      grid-template-columns:repeat(5,1fr);
-      gap:13px;
-    }
-
-    .skill {
-      min-height:150px;
-      padding:21px;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      transition:transform .2s,border-color .2s;
-    }
-
-    .skill:hover,.showcase-card:hover {
-      transform:translateY(-3px);
-      border-color:rgba(84,220,232,.42);
-    }
-
-    .skill svg {
-      width:24px;
-      height:24px;
-      color:var(--cyan);
-    }
-
-    .skill h3 {
-      font-family:"DM Sans",sans-serif;
-      font-size:.9rem;
-      line-height:1.4;
-      margin:20px 0 0;
-    }
-
-    .profile-grid {
-      display:grid;
-      grid-template-columns:1.1fr .9fr;
-      gap:18px;
-    }
-
-    .profile-panel { padding:28px; }
-
-    .panel-title {
-      font-size:1.2rem;
-      margin-bottom:21px;
-    }
-
-    .facts {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:10px;
-    }
-
-    .fact {
-      padding:15px;
-      background:rgba(7,22,38,.43);
-      border:1px solid var(--line);
-      border-radius:10px;
-    }
-
-    .fact-label {
-      display:block;
-      font-size:.72rem;
-      text-transform:uppercase;
-      letter-spacing:.09em;
-      color:#87a9be;
-      font-weight:800;
-      margin-bottom:6px;
-    }
-
-    .fact-value {
-      font-weight:700;
-      font-size:.91rem;
-      line-height:1.4;
-    }
-
-    .opportunities {
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-    }
-
-    .opportunity {
-      padding:10px 13px;
-      border-radius:8px;
-      background:rgba(78,145,232,.1);
-      border:1px solid rgba(87,164,232,.21);
-      color:#cde8fa;
-      font-size:.85rem;
-      font-weight:700;
-    }
-
-    .showcase-grid {
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:16px;
-    }
-
-    .showcase-card {
-      overflow:hidden;
-      transition:transform .2s,border-color .2s;
-    }
-
-    .showcase-visual {
-      height:165px;
-      position:relative;
-      overflow:hidden;
-      display:grid;
-      place-items:center;
-      background:
-        radial-gradient(circle at 50% 55%,rgba(82,180,235,.22),transparent 55%),
-        linear-gradient(140deg,#153551,#0b2037);
-    }
-
-    .showcase-visual:before {
-      content:"";
-      position:absolute;
-      inset:16px;
-      border:1px solid rgba(100,195,232,.18);
-      border-radius:12px;
-    }
-
-    .showcase-visual svg {
-      width:58px;
-      height:58px;
-      color:#75cce8;
-      stroke-width:1.15;
-      filter:drop-shadow(0 0 18px rgba(84,220,232,.3));
-    }
-
-    .showcase-body { padding:22px; }
-
-    .showcase-body h3 {
-      font-size:1.15rem;
-      margin:0 0 9px;
-    }
-
-    .showcase-body p {
-      font-size:.86rem;
-      color:var(--muted);
-      margin:0;
-    }
-
-    .why-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:15px;
-    }
-
-    .why-card { padding:25px; }
-
-    .why-card svg {
-      color:var(--cyan);
-      width:24px;
-      height:24px;
-      margin-bottom:17px;
-    }
-
-    .why-card h3 {
-      font-size:1.09rem;
-      margin:0;
-    }
-
-    .contact {
-      background:
-        radial-gradient(circle at 75% 35%,rgba(51,133,205,.15),transparent 34%),
-        #081827;
-    }
-
-    .contact-grid {
-      display:grid;
-      grid-template-columns:.92fr 1.08fr;
-      gap:65px;
-      align-items:center;
-    }
-
-    .contact .section-head { margin-bottom:25px; }
-
-    .contact .section-head h2 {
-      font-size:clamp(2.8rem,5vw,4.4rem);
-    }
-
-    .contact-card { padding:30px; }
-
-    .contact-item {
-      display:flex;
-      gap:15px;
-      padding:16px 0;
-      border-bottom:1px solid var(--line);
-    }
-
-    .contact-item:last-child { border-bottom:0; }
-
-    .contact-item svg {
-      flex:none;
-      width:20px;
-      height:20px;
-      color:var(--cyan);
-      margin-top:3px;
-    }
-
-    .contact-item strong {
-      display:block;
-      font-size:.8rem;
-      margin-bottom:3px;
-    }
-
-    .contact-item span {
-      display:block;
-      color:var(--muted);
-      font-size:.94rem;
-    }
-
-    .contact-note {
-      font-size:.8rem;
-      color:#91afc1;
-      margin:15px 0 0;
-    }
-
-    footer {
-      padding:36px 0;
-      background:#060f1b;
-    }
-
-    .footer-inner {
-      display:flex;
-      justify-content:space-between;
-      gap:25px;
-      align-items:center;
-    }
-
-    .footer-name {
-      font-family:"Outfit",sans-serif;
-      font-size:1.25rem;
-      font-weight:700;
-      margin:0;
-    }
-
-    .footer-role {
-      color:#a6bbcb;
-      font-size:.83rem;
-      margin:4px 0 0;
-    }
-
-    .footer-quote {
-      font-size:.83rem;
-      color:#9db5c7;
-      max-width:350px;
-      text-align:right;
-      margin:0;
-    }
-
-    /* PROJECTS */
-
-    .project-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:18px;
-      align-items:stretch;
-    }
-
-    .project-card {
-      overflow:hidden;
-      transition:transform .2s,border-color .2s;
-    }
-
-    .project-card:hover {
-      transform:translateY(-4px);
-      border-color:rgba(84,220,232,.42);
-    }
-
-    .project-art {
-      height:220px;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      position:relative;
-      overflow:hidden;
-      text-align:center;
-    }
-
-    .project-art svg {
-      width:48px;
-      height:48px;
-      stroke-width:1.3;
-    }
-
-    .project-art strong {
-      font-family:"Outfit",sans-serif;
-      font-size:1.35rem;
-      letter-spacing:.08em;
-    }
-
-    .project-art>span {
-      font-size:.68rem;
-      letter-spacing:.18em;
-      font-weight:800;
-    }
-
-    .wedding-art {
-      background:
-        radial-gradient(circle at center,rgba(219,184,133,.18),transparent 58%),
-        linear-gradient(135deg,#451827,#210e18);
-      color:#f2d9b2;
-    }
-
-    .wedding-art:before {
-      content:"";
-      position:absolute;
-      inset:17px;
-      border:1px solid rgba(232,202,158,.5);
-    }
-
-    .wedding-monogram {
-      font-family:"Outfit",serif;
-      font-size:3.4rem!important;
-      letter-spacing:.04em!important;
-    }
-
-    .wedding-monogram i {
-      font-size:1.8rem;
-      font-weight:400;
-    }
-
-    .wedding-date { color:#f4d9aa; }
-    .wedding-caption { color:#f7e9d4; }
-
-    .pos-art {
-      background:
-        radial-gradient(circle at 50% 30%,rgba(84,220,232,.2),transparent 60%),
-        linear-gradient(135deg,#143c51,#0a1b2b);
-      color:#bdebf1;
-    }
-
-    .paint-art {
-      background:
-        radial-gradient(circle at 50% 30%,rgba(255,177,104,.18),transparent 60%),
-        linear-gradient(135deg,#47301e,#171b2a);
-      color:#f3d0a9;
-    }
-
-    .project-body { padding:23px; }
-
-    .project-type {
-      font-size:.66rem;
-      letter-spacing:.13em;
-      font-weight:800;
-      color:var(--cyan);
-    }
-
-    .project-body h3 {
-      font-size:1.25rem;
-      margin:10px 0;
-    }
-
-    .project-body p {
-      font-size:.88rem;
-      color:var(--muted);
-      margin:0 0 17px;
-    }
-
-    .project-tags {
-      display:flex;
-      flex-wrap:wrap;
-      gap:7px;
-    }
-
-    .project-tags span {
-      font-size:.7rem;
-      font-weight:700;
-      color:#cce5f4;
-      background:rgba(78,145,232,.1);
-      border:1px solid rgba(87,164,232,.2);
-      border-radius:6px;
-      padding:6px 8px;
-    }
-
-    .project-note {
-      font-size:.78rem;
-      color:#8faec1;
-      margin:17px 0 0;
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width:1050px) {
-      .nav-links { gap:15px; }
-      .nav-links a { font-size:.77rem; }
-      .hero-inner { gap:40px; }
-      .skills-grid { grid-template-columns:repeat(3,1fr); }
-      .showcase-grid { grid-template-columns:repeat(2,1fr); }
-    }
-
-    @media(max-width:900px) {
-      .project-grid { grid-template-columns:repeat(2,1fr); }
-    }
-
-    @media(max-width:760px) {
-      .container { width:min(calc(100% - 36px),var(--max)); }
-
-      .header-inner { min-height:68px; }
-
-      .menu-toggle { display:block; }
-
-      .nav-links {
-        display:none;
-        position:absolute;
-        top:68px;
-        left:0;
-        right:0;
-        background:#0c1b2d;
-        padding:18px;
-        flex-direction:column;
-        align-items:stretch;
-        gap:0;
-        border-bottom:1px solid var(--line);
-        box-shadow:0 20px 35px rgba(0,0,0,.25);
-      }
-
-      .nav-links.open { display:flex; }
-
-      .nav-links a {
-        font-size:.95rem;
-        padding:11px;
-      }
-
-      .nav-contact {
-        margin-top:8px;
-        text-align:center;
-      }
-
-      .hero-inner {
-        grid-template-columns:1fr;
-        padding-block:70px 78px;
-        gap:55px;
-      }
-
-      .portrait-wrap {
-        justify-self:center;
-        max-width:390px;
-      }
-
-      .section { padding:78px 0; }
-
-      .about-grid,.profile-grid,.contact-grid {
-        grid-template-columns:1fr;
-        gap:28px;
-      }
-
-      .why-grid { grid-template-columns:repeat(2,1fr); }
-    }
-
-    @media(max-width:600px) {
-      .project-grid { grid-template-columns:1fr; }
-      .project-art { height:190px; }
-    }
-
-    @media(max-width:520px) {
-      h1 { font-size:3.7rem; }
-      .hero h2 { font-size:1.47rem; }
-
-      .actions {
-        display:grid;
-        grid-template-columns:1fr 1fr;
-      }
-
-      .actions .btn:first-child { grid-column:1/-1; }
-
-      .btn {
-        padding:10px;
-        font-size:.77rem;
-      }
-
-      .section-head { margin-bottom:30px; }
-
-      .feature-grid,.facts,.skills-grid,.showcase-grid,.why-grid {
-        grid-template-columns:1fr 1fr;
-      }
-
-      .skill { min-height:132px; }
-
-      .job-row { display:block; }
-
-      .date {
-        display:inline-block;
-        margin-top:13px;
-      }
-
-      .job { padding:21px; }
-      .profile-panel { padding:20px; }
-      .facts { grid-template-columns:1fr; }
-      .showcase-visual { height:125px; }
-      .showcase-body { padding:17px; }
-      .showcase-body h3 { font-size:1rem; }
-      .showcase-body p { font-size:.8rem; }
-
-      .footer-inner { display:block; }
-
-      .footer-quote {
-        text-align:left;
-        margin-top:20px;
-      }
-    }
-
-    @media(max-width:370px) {
-      .feature-grid,.skills-grid,.showcase-grid,.why-grid {
-        grid-template-columns:1fr;
-      }
-
-      .actions { grid-template-columns:1fr; }
-      .actions .btn:first-child { grid-column:auto; }
-      h1 { font-size:3.15rem; }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      html { scroll-behavior:auto; }
-      *,*:before,*:after {
-        transition:none!important;
-        animation:none!important;
-      }
-    }
-
-    /* PRINT / SAVE AS PDF */
-
-    @media print {
-      body {
-        background:#fff;
-        color:#111;
-        font-size:10pt;
-      }
-
-      .site-header,.actions,.portrait-wrap,.menu-toggle,.contact .btn {
-        display:none!important;
-      }
-
-      .container { width:100%; }
-
-      .hero-inner {
-        display:block;
-        min-height:0;
-        padding:0;
-      }
-
-      .hero,.section,.contact,footer {
-        background:#fff!important;
-        border:0;
-        padding:15px 0;
-      }
-
-      .hero:before { display:none; }
-
-      .hero h1 {
-        font-size:32pt;
-        color:#111;
-      }
-
-      .hero h1 span {
-        color:#111;
-        background:none;
-      }
-
-      .hero h2,.section-head h2 { font-size:17pt; }
-
-      .hero-title,.eyebrow,.job .position,.date { color:#222; }
-
-      .hero-intro,.section-head p,.about-copy,.job p:last-child,.showcase-body p,.contact-item span,.footer-role,.footer-quote {
-        color:#333;
-      }
-
-      .glass,.fact,.opportunity {
-        background:#fff!important;
-        color:#111;
-        border:1px solid #ddd;
-        box-shadow:none;
-        break-inside:avoid;
-      }
-
-      .profile-grid,.about-grid,.contact-grid { gap:15px; }
-      .skills-grid { grid-template-columns:repeat(5,1fr); }
-
-      .skill {
-        min-height:85px;
-        padding:10px;
-      }
-
-      .skill h3 {
-        margin:5px 0;
-      }
-
-      .skill svg,.showcase-visual,.mini-feature svg,.why-card svg,.contact-item svg {
-        display:none;
-      }
-
-      .showcase-grid { grid-template-columns:repeat(4,1fr); }
-      .showcase-body { padding:10px; }
-      .why-card { padding:12px; }
-
-      .timeline:before,.job:before { display:none; }
-      .timeline { padding-left:0; }
-      .job { padding:10px; }
-      .contact-card { padding:10px; }
-
-      .section-head { margin-bottom:12px; }
-      .section-head h2 { margin:3px 0; }
-
-      .footer-inner { display:block; }
-      .footer-quote { text-align:left; }
-    }
-  </style>
-</head>
-
-<body>
-
-<header class="site-header canva-header">
-  <div class="container header-inner">
-    <a class="brand canva-link" href="#home" aria-label="Christian Belbes, back to top">
-      Christian<span>.</span> Belbes
+
+</section>
+
+<!-- =====================================
+     WHY WORK WITH ME
+===================================== -->
+
+<section class="section" id="why">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="section-label">07 / Working together</span>
+      <h2 class="section-title">
+        Why Work<br>
+        With Me?
+      </h2>
+    </div>
+
+    <div class="why-list">
+
+      <div class="why-item reveal">
+        <span>01</span>
+        Professional Communication
+      </div>
+
+      <div class="why-item reveal">
+        <span>02</span>
+        Customer-Focused Mindset
+      </div>
+
+      <div class="why-item reveal">
+        <span>03</span>
+        Reliable Administrative Support
+      </div>
+
+      <div class="why-item reveal">
+        <span>04</span>
+        Accuracy and Organization
+      </div>
+
+      <div class="why-item reveal">
+        <span>05</span>
+        Adaptability and Willingness to Learn
+      </div>
+
+      <div class="why-item reveal">
+        <span>06</span>
+        Professional Work Ethics
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =====================================
+     CONTACT
+===================================== -->
+
+<section class="section contact-section" id="contact">
+
+  <div class="container contact-grid">
+
+    <div class="reveal">
+
+      <span class="section-label">
+        08 / Get in touch
+      </span>
+
+      <h2 class="contact-title">
+        LET'S<br>
+        WORK<br>
+        <span>TOGETHER.</span>
+      </h2>
+
+      <p class="contact-description">
+        Looking for dependable customer support,
+        business assistance, or help with a digital
+        project? Let's discuss how I can contribute
+        to your team.
+      </p>
+
+    </div>
+
+    <div class="contact-list reveal">
+
+      <div class="contact-row">
+
+        <i data-lucide="mail"></i>
+
+        <div>
+          <small>EMAIL ADDRESS</small>
+          <a href="mailto:belbeschristian0816@gmail.com">
+            belbeschristian0816@gmail.com
+          </a>
+        </div>
+
+      </div>
+
+      <div class="contact-row">
+
+        <i data-lucide="phone"></i>
+
+        <div>
+          <small>PHONE NUMBER</small>
+          <a href="tel:+63906571240">
+            +639 0657 1240
+          </a>
+        </div>
+
+      </div>
+
+      <div class="contact-row">
+
+        <i data-lucide="linkedin"></i>
+
+        <div>
+          <small>LINKEDIN PROFILE</small>
+          <a
+            href="https://www.linkedin.com/in/christian-belbes-842a8a27a/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View my LinkedIn profile
+          </a>
+        </div>
+
+      </div>
+
+      <div class="contact-row">
+
+        <i data-lucide="map-pin"></i>
+
+        <div>
+          <small>LOCATION</small>
+          <strong>Borongan City, Philippines</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+  <div class="container footer-inner">
+
+    <div>
+      <p class="footer-name">CHRISTIAN BELBES.</p>
+      <p class="footer-copy">
+        Customer Support · Business Operations · Digital Solutions
+      </p>
+    </div>
+
+    <a href="#home" class="back-top">
+      BACK TO TOP ↑
     </a>
 
-    <button id="menu-toggle" class="menu-toggle canva-button" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">
-      <i data-lucide="menu"></i>
-    </button>
-
-    <nav id="primary-nav" class="nav-links canva-menu" aria-label="Main navigation">
-      <a class="canva-link" href="#about">About</a>
-      <a class="canva-link" href="#experience">Experience</a>
-      <a class="canva-link" href="#skills">Skills</a>
-      <a class="canva-link" href="#profile">Profile</a>
-      <a class="canva-link" href="#showcase">Showcase</a>
-      <a class="canva-link" href="#projects">Projects</a>
-      <a class="canva-link" href="#why">Why Work With Me</a>
-      <a class="nav-contact canva-link" href="#contact">Contact Me</a>
-    </nav>
   </div>
-</header>
 
-<main>
-
-  <!-- HOME / HERO -->
-  <section id="home" class="hero canva-section" aria-labelledby="hero-name">
-    <div class="container hero-inner">
-
-      <div>
-        <span class="eyebrow canva-tag">Customer service &amp; operations</span>
-
-        <h1 id="hero-name">
-          Christian
-          <span>Belbes</span>
-        </h1>
-
-        <p class="hero-title canva-text">
-          Customer Support Professional | Business Operations | Digital Design &amp; Website Creation
-        </p>
-
-        <h2>
-          Delivering Exceptional Customer Experiences Through Communication, Accuracy, and Professionalism.
-        </h2>
-
-        <p class="hero-intro canva-text">
-          I am a customer service and operations professional with experience in customer support, processing operations, bookkeeping, and fixed asset management. I also create digital invitation concepts and build practical website projects, combining communication, organization, and creative problem-solving.
-        </p>
-
-        <div class="actions">
-          <a class="btn btn-primary canva-button" href="#experience">
-            <i data-lucide="arrow-down-right"></i>
-            View My Experience
-          </a>
-
-          <button id="resume-button" class="btn btn-outline canva-button" type="button" aria-label="Print or save this portfolio as a PDF">
-            <i data-lucide="file-down"></i>
-            Print / Save Resume as PDF
-          </button>
-
-          <a class="btn btn-outline canva-button" href="#contact">
-            <i data-lucide="send"></i>
-            Contact Me
-          </a>
-        </div>
-      </div>
-
-      <!-- PROFILE PICTURE -->
-      <div class="portrait-wrap">
-        <div id="profile-photo-placeholder" class="portrait">
-          <img
-            class="portrait-photo"
-            src="Professional-Christian.png"
-            alt="Christian Belbes wearing a blue professional suit and holding a laptop"
-          >
-
-          <div class="portrait-tag">
-            Borongan City, Philippines · Open to Remote Opportunities
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="section canva-section" aria-labelledby="about-title">
-    <div class="container about-grid">
-
-      <div>
-        <div class="section-head">
-          <span class="eyebrow canva-tag">01 / About me</span>
-          <h2 id="about-title">A professional approach to every interaction.</h2>
-        </div>
-
-        <div class="about-copy canva-text">
-          <p>
-            My background brings together customer service, business operations, financial documentation, and administrative support.
-          </p>
-
-          <p>
-            I value customer-focused communication, thoughtful problem-solving, and attention to detail. Whether supporting a customer or handling documentation, I focus on accuracy, adaptability, and quality service.
-          </p>
-        </div>
-      </div>
-
-      <div class="feature-grid">
-
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="messages-square"></i>
-          <span>Customer-focused communication</span>
-        </div>
-
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="scan-search"></i>
-          <span>Problem-solving and attention to detail</span>
-        </div>
-
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="file-check-2"></i>
-          <span>Accuracy in processing and documentation</span>
-        </div>
-
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="refresh-cw"></i>
-          <span>Adaptability in professional environments</span>
-        </div>
-
-        <div class="mini-feature glass canva-card">
-          <i data-lucide="badge-check"></i>
-          <span>Commitment to quality service</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience" class="section section-alt canva-section" aria-labelledby="experience-title">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow canva-tag">02 / Career journey</span>
-        <h2 id="experience-title">Professional Experience</h2>
-        <p>Experience across customer support, processing, fixed asset management, and bookkeeping.</p>
-      </div>
-
-      <div class="timeline">
-
-        <article class="job glass canva-card">
-          <div class="job-row">
-            <div>
-              <h3>Tata Consultancy Services</h3>
-              <p class="position">Senior Processing Associate</p>
-            </div>
-            <span class="date canva-tag">August 2024 – February 2026</span>
-          </div>
-
-          <ul class="job-duties canva-list">
-            <li>Ensures process efficiency by taking inbound calls and sending emails to clients. Processes client payments and loans.</li>
-          </ul>
-        </article>
-
-        <article class="job glass canva-card">
-          <div class="job-row">
-            <div>
-              <h3>Telus International Philippines</h3>
-              <p class="position">Customer Service Representative</p>
-            </div>
-            <span class="date canva-tag">February 2022 – June 2024</span>
-          </div>
-
-          <ul class="job-duties canva-list">
-            <li>Provides prompt, courteous support to customers via phone, email, and interactions.</li>
-            <li>Assists with inquiries about account details, transactions, fees, and financial products.</li>
-          </ul>
-        </article>
-
-        <article class="job glass canva-card">
-          <div class="job-row">
-            <div>
-              <h3>Dagupan Doctors Villaflor Memorial Hospital</h3>
-              <p class="position">Property Management</p>
-            </div>
-            <span class="date canva-tag">November 2020 – January 2022</span>
-          </div>
-
-          <ul class="job-duties canva-list">
-            <li>Responsible for managing the company’s assets and financial records.</li>
-          </ul>
-        </article>
-
-        <article class="job glass canva-card">
-          <div class="job-row">
-            <div>
-              <h3>Guanzon Merchandising Corporation</h3>
-              <p class="position">Bookkeeper</p>
-            </div>
-            <span class="date canva-tag">May 2017 – February 2020</span>
-          </div>
-
-          <ul class="job-duties canva-list">
-            <li>Updates the company’s sales and financial reports.</li>
-          </ul>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" class="section canva-section" aria-labelledby="skills-title">
-    <div class="container">
-
-      <div class="section-head center">
-        <span class="eyebrow canva-tag">03 / Capabilities</span>
-        <h2 id="skills-title">Core Skills</h2>
-        <p>A versatile skill set spanning customer communication and business support.</p>
-      </div>
-
-      <div class="skills-grid">
-
-        <article class="skill glass canva-card">
-          <i data-lucide="headset"></i>
-          <h3>Voice and Phone Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="mail"></i>
-          <h3>Email Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="message-circle"></i>
-          <h3>Live Chat Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="receipt-text"></i>
-          <h3>Billing and Account Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="keyboard"></i>
-          <h3>Data Entry</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="users-round"></i>
-          <h3>Customer Communication</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="briefcase-business"></i>
-          <h3>Administrative Support</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="files"></i>
-          <h3>Documentation and Record Management</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="chart-no-axes-combined"></i>
-          <h3>Financial Reporting</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="crosshair"></i>
-          <h3>Attention to Detail</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="palette"></i>
-          <h3>Digital Invitation Design</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="monitor-smartphone"></i>
-          <h3>Website Creation</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="calendar-check"></i>
-          <h3>Online RSVP Setup</h3>
-        </article>
-
-        <article class="skill glass canva-card">
-          <i data-lucide="layout-template"></i>
-          <h3>Digital Layout &amp; Visual Design</h3>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROFILE -->
-  <section id="profile" class="section section-alt canva-section" aria-labelledby="profile-title">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow canva-tag">04 / At a glance</span>
-        <h2 id="profile-title">Professional Profile</h2>
-        <p>Availability, working preferences, and target opportunities.</p>
-      </div>
-
-      <div class="profile-grid">
-
-        <div class="profile-panel glass canva-panel">
-          <h3 class="panel-title">Work profile</h3>
-
-          <div class="facts">
-
-            <div class="fact">
-              <span class="fact-label">English Proficiency</span>
-              <span class="fact-value">Upper Intermediate (B2)</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Work Preference</span>
-              <span class="fact-value">Full-time</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Availability</span>
-              <span class="fact-value">Immediate</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Preferred Working Schedule</span>
-              <span class="fact-value">Any Working Schedule</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Weekly Availability</span>
-              <span class="fact-value">40 Hours</span>
-            </div>
-
-            <div class="fact">
-              <span class="fact-label">Internet Connection</span>
-              <span class="fact-value">200 Mbps Wired Fiber Connection, Mobile Data, and UPS Backup Power</span>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="profile-panel glass canva-panel">
-          <h3 class="panel-title">Target Opportunities</h3>
-
-          <div class="opportunities">
-            <span class="opportunity canva-tag">International BPO</span>
-            <span class="opportunity canva-tag">Remote Customer Support</span>
-            <span class="opportunity canva-tag">Virtual Assistant</span>
-            <span class="opportunity canva-tag">Customer Service Representative</span>
-            <span class="opportunity canva-tag">Administrative Support</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SHOWCASE -->
-  <section id="showcase" class="section canva-section" aria-labelledby="showcase-title">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow canva-tag">05 / Areas of experience</span>
-        <h2 id="showcase-title">Work Experience Showcase</h2>
-        <p>An overview of the professional areas represented in my work history.</p>
-      </div>
-
-      <div class="showcase-grid">
-
-        <article class="showcase-card glass canva-card">
-          <div class="showcase-visual" aria-hidden="true">
-            <i data-lucide="headset"></i>
-          </div>
-          <div class="showcase-body">
-            <h3>Customer Service Experience</h3>
-            <p>Customer service and support experience.</p>
-          </div>
-        </article>
-
-        <article class="showcase-card glass canva-card">
-          <div class="showcase-visual" aria-hidden="true">
-            <i data-lucide="workflow"></i>
-          </div>
-          <div class="showcase-body">
-            <h3>Processing Operations</h3>
-            <p>Experience as a Senior Processing Associate.</p>
-          </div>
-        </article>
-
-        <article class="showcase-card glass canva-card">
-          <div class="showcase-visual" aria-hidden="true">
-            <i data-lucide="calculator"></i>
-          </div>
-          <div class="showcase-body">
-            <h3>Bookkeeping and Financial Reporting</h3>
-            <p>Bookkeeping experience and financial reporting skills.</p>
-          </div>
-        </article>
-
-        <article class="showcase-card glass canva-card">
-          <div class="showcase-visual" aria-hidden="true">
-            <i data-lucide="boxes"></i>
-          </div>
-          <div class="showcase-body">
-            <h3>Property and Asset Management</h3>
-            <p>Experience managing company assets and financial records.</p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="section canva-section" aria-labelledby="projects-title">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow canva-tag">06 / Selected projects</span>
-        <h2 id="projects-title">Digital Projects &amp; Creative Work</h2>
-        <p>Personal and practical projects that demonstrate website creation, digital design, and business-process thinking.</p>
-      </div>
-
-      <div class="project-grid">
-
-        <article class="project-card glass canva-card">
-          <div class="project-art wedding-art" aria-hidden="true">
-            <span class="wedding-monogram">K <i>&amp;</i> J</span>
-            <span class="wedding-date">MAY 30, 2027</span>
-            <span class="wedding-caption">A celebration of love</span>
-          </div>
-
-          <div class="project-body">
-            <span class="project-type">PERSONAL PROJECT · DIGITAL DESIGN</span>
-            <h3>Wedding Invitation &amp; RSVP Website</h3>
-            <p>A digital wedding invitation concept featuring an elegant burgundy and champagne-gold visual direction, event information, venue details, and an online RSVP experience.</p>
-            <div class="project-tags">
-              <span>Digital Invitation</span>
-              <span>Website Layout</span>
-              <span>RSVP Experience</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card glass canva-card">
-          <div class="project-art pos-art" aria-hidden="true">
-            <i data-lucide="store"></i>
-            <strong>RETAIL POS</strong>
-            <span>SALES · INVENTORY · REPORTS</span>
-          </div>
-
-          <div class="project-body">
-            <span class="project-type">PERSONAL PROJECT · WEB APPLICATION</span>
-            <h3>Retail / Grocery Point-of-Sale System</h3>
-            <p>A completed web-based POS project designed around retail checkout and everyday store operations.</p>
-            <div class="project-tags">
-              <span>Retail Operations</span>
-              <span>POS</span>
-              <span>Web Application</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card glass canva-card">
-          <div class="project-art paint-art" aria-hidden="true">
-            <i data-lucide="paint-roller"></i>
-            <strong>PAINT SHOP POS</strong>
-            <span>PRODUCTS · SALES · STOCK</span>
-          </div>
-
-          <div class="project-body">
-            <span class="project-type">CONCEPT PROJECT</span>
-            <h3>Paint Shop POS Concept</h3>
-            <p>A point-of-sale concept for organizing paint products, recording sales, and supporting stock management in a specialty shop.</p>
-            <div class="project-tags">
-              <span>Business Workflow</span>
-              <span>Inventory Concept</span>
-              <span>POS</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <p class="project-note">
-        These are personal or concept projects, not presented as paid client work.
-      </p>
-    </div>
-  </section>
-
-  <!-- WHY WORK WITH ME -->
-  <section id="why" class="section section-alt canva-section" aria-labelledby="why-title">
-    <div class="container">
-
-      <div class="section-head center">
-        <span class="eyebrow canva-tag">07 / Working together</span>
-        <h2 id="why-title">Why Work With Me?</h2>
-        <p>A service-minded approach grounded in professionalism and care.</p>
-      </div>
-
-      <div class="why-grid">
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="messages-square"></i>
-          <h3>Professional communication</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="heart-handshake"></i>
-          <h3>Customer-focused mindset</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="clipboard-check"></i>
-          <h3>Reliable administrative support</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="list-checks"></i>
-          <h3>Accuracy and organization</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="refresh-cw"></i>
-          <h3>Adaptability and willingness to learn</h3>
-        </article>
-
-        <article class="why-card glass canva-card">
-          <i data-lucide="shield-check"></i>
-          <h3>Professional work ethics</h3>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="section contact canva-section" aria-labelledby="contact-title">
-    <div class="container contact-grid">
-
-      <div>
-        <div class="section-head">
-          <span class="eyebrow canva-tag">08 / Get in touch</span>
-          <h2 id="contact-title">Let's Work Together!</h2>
-          <p>
-            Looking for dependable customer support, business assistance, or help with a digital project? I would love to discuss how I can contribute.
-          </p>
-        </div>
-
-        <a class="btn btn-primary canva-button" href="#contact-details">
-          <i data-lucide="arrow-up-right"></i>
-          Contact Me
-        </a>
-      </div>
-
-      <div id="contact-details" class="contact-card glass canva-card" tabindex="-1" aria-label="Contact details">
-
-        <div class="contact-item">
-          <i data-lucide="mail"></i>
-          <div>
-            <strong>Email Address</strong>
-            <span>
-              <a href="mailto:belbeschristian0816@gmail.com">
-                belbeschristian0816@gmail.com
-              </a>
-            </span>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <i data-lucide="phone"></i>
-          <div>
-            <strong>Phone Number</strong>
-            <span>+639 0657 1240</span>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <i data-lucide="linkedin"></i>
-          <div>
-            <strong>LinkedIn Profile</strong>
-            <span>
-              <a href="https://www.linkedin.com/in/christian-belbes-842a8a27a/" target="_blank" rel="noopener noreferrer">
-                View my LinkedIn profile
-              </a>
-            </span>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <i data-lucide="map-pin"></i>
-          <div>
-            <strong>Location</strong>
-            <span>Borongan City, Philippines</span>
-          </div>
-        </div>
-
-        <p class="contact-note">
-          Please use the contact details above for professional inquiries.
-        </p>
-
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="canva-footer">
-  <div class="container footer-inner">
-
-    <div>
-      <p class="footer-name">Christian Belbes</p>
-      <p class="footer-role">
-        Customer Support Professional | Business Operations | Digital Solutions
-      </p>
-    </div>
-
-    <p class="footer-quote">
-      “Committed to providing professional service and creating positive customer experiences.”
-    </p>
-
-  </div>
 </footer>
 
-<!-- JAVASCRIPT -->
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
 <script>
+
+// LUCIDE ICONS
+
+lucide.createIcons();
+
+// MOBILE NAVIGATION
+
+const menuButton = document.getElementById('menu-toggle');
+const nav = document.getElementById('primary-nav');
+
+menuButton.addEventListener('click', () => {
+
+  const open = nav.classList.toggle('open');
+
+  menuButton.setAttribute(
+    'aria-expanded',
+    String(open)
+  );
+
+  menuButton.setAttribute(
+    'aria-label',
+    open ? 'Close navigation' : 'Open navigation'
+  );
+
+  menuButton.innerHTML = open
+    ? '<i data-lucide="x"></i>'
+    : '<i data-lucide="menu"></i>';
+
   lucide.createIcons();
 
-  const menuButton = document.getElementById('menu-toggle');
-  const nav = document.getElementById('primary-nav');
+});
 
-  menuButton.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(link => {
 
-    menuButton.setAttribute('aria-expanded', String(open));
+  link.addEventListener('click', () => {
+
+    nav.classList.remove('open');
+
+    menuButton.setAttribute(
+      'aria-expanded',
+      'false'
+    );
 
     menuButton.setAttribute(
       'aria-label',
-      open ? 'Close navigation' : 'Open navigation'
+      'Open navigation'
     );
 
-    menuButton.innerHTML = open
-      ? '<i data-lucide="x"></i>'
-      : '<i data-lucide="menu"></i>';
+    menuButton.innerHTML =
+      '<i data-lucide="menu"></i>';
 
     lucide.createIcons();
+
   });
 
-  nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
+});
 
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Open navigation');
+// SCROLL REVEAL ANIMATIONS
 
-      menuButton.innerHTML = '<i data-lucide="menu"></i>';
+const observer = new IntersectionObserver(
+  entries => {
 
-      lucide.createIcons();
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('visible');
+
+        observer.unobserve(entry.target);
+
+      }
+
     });
-  });
 
-  // PRINT / SAVE RESUME AS PDF
-  document.getElementById('resume-button').addEventListener('click', () => {
+  },
+  {
+    threshold:0.12
+  }
+);
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+// IMAGE FALLBACK
+
+const profileImage = document.querySelector('.hero-photo img');
+
+profileImage.addEventListener('error', () => {
+
+  profileImage.alt =
+    'Profile image unavailable. Check that christian-belbes.png is in the website root folder.';
+
+  profileImage.style.display = 'none';
+
+  console.error(
+    'Profile image not found. Check christian-belbes.png filename and location.'
+  );
+
+});
+
+// PRINT / SAVE AS PDF
+
+window.addEventListener('keydown', event => {
+
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase() === 'p'
+  ) {
     window.print();
-  });
+  }
 
-  // CONTACT BUTTON
-  document.querySelector('a[href="#contact-details"]').addEventListener('click', () => {
-    setTimeout(() => {
-      document.getElementById('contact-details').focus({
-        preventScroll:true
-      });
-    }, 350);
-  });
+});
+
 </script>
 
 </body>
